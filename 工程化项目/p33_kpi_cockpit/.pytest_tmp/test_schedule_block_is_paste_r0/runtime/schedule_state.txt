@@ -1,0 +1,1 @@
+定时状态：目标 06:15｜下次触发 2026-12-10 06:15:00｜距此刻 67585s｜演示裁剪等待 5.0s｜计划任务产物 runtime/schedule/（crontab/systemd/launchd/mailto 共 4 件）

@@ -1,0 +1,5 @@
+devices:
+  update_id: 99
+  remove_id: 2
+warn: 80.0
+danger: 95.0

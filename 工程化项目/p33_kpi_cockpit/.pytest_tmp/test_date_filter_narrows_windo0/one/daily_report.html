@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>每日生产分析报告 ｜ 2026-04-01</title>
+  <style>
+    body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;margin:24px;color:#1a202c}
+    h1{font-size:20px;border-bottom:3px solid #2b6cb0;padding-bottom:6px}
+    h2{font-size:16px;margin-top:22px;color:#2b6cb0}
+    .meta{font-size:12px;color:#4a5568;line-height:1.7}
+    table{border-collapse:collapse;width:100%;font-size:12px;margin-top:8px}
+    th,td{border:1px solid #cbd5e0;padding:4px 6px;text-align:left}
+    th{background:#e6ecf5}
+    .cards{display:flex;flex-wrap:wrap;gap:10px}
+    .card{border:1px solid #cbd5e0;border-radius:8px;padding:8px 12px;min-width:150px}
+    .card b{display:block;font-size:11px;color:#718096;font-weight:normal}
+    .card span{font-size:20px;font-weight:bold}
+    .ok{color:#276749}.warn{color:#b7791f}.error{color:#c53030}
+    .pill{padding:1px 6px;border-radius:10px;font-size:11px;color:#fff}
+    .pill.ok{background:#276749}.pill.warn{background:#b7791f}.pill.error{background:#c53030}
+    footer{margin-top:24px;font-size:11px;color:#718096;border-top:1px dashed #cbd5e0}
+    @media (max-width:600px){body{margin:10px}.card span{font-size:16px}}
+  </style>
+</head>
+<body>
+  <h1>每日生产分析报告 ｜ 2026-04-01</h1>
+  <p class="meta">
+    生成时间：未启用（加 --stamp 写入时间戳）<br>
+    数据源：内置合成数据（未找到 clean.csv，已尝试 4 个候选路径；seed=2026，参数见 config/data/synth）<br>
+    KPI 口径（共 9 项，工单点名 5 项优先）：总产量、平均良率、设备在线数、今日告警数、效率对标、OEE均值、计划达成率、平均温度、最高振动
+  </p>
+
+  <h2>一、生产概览</h2>
+  <div class="cards">
+    
+    <div class="card"><b>总产量</b>
+      <span class="ok">2,462</span>
+      
+    </div>
+    
+    <div class="card"><b>平均良率</b>
+      <span class="warn">92.40%</span>
+      
+    </div>
+    
+    <div class="card"><b>设备在线数</b>
+      <span class="ok">4/4</span>
+      
+    </div>
+    
+    <div class="card"><b>今日告警数</b>
+      <span class="error">14</span>
+      
+    </div>
+    
+    <div class="card"><b>效率对标</b>
+      <span class="ok">102.6%</span>
+      
+    </div>
+    
+    <div class="card"><b>OEE均值</b>
+      <span class="ok">83.27%</span>
+      
+    </div>
+    
+    <div class="card"><b>计划达成率</b>
+      <span class="ok">95.52%</span>
+      
+    </div>
+    
+    <div class="card"><b>平均温度</b>
+      <span class="ok">67.87 ℃</span>
+      
+    </div>
+    
+    <div class="card"><b>最高振动</b>
+      <span class="error">5.955 mm/s</span>
+      
+    </div>
+    
+  </div>
+  <p class="meta">
+    全量记录 2000 行 ｜ 本报告窗口 48 行 ｜
+    覆盖设备 4 台 ｜ 合格合计 2275 ｜
+    窗口良率 92.40% ｜ 在线 4/4 ｜
+    告警 14 ｜ 效率对标 102.6%
+  </p>
+
+  <h2>二、详细分析</h2>
+  <p class="meta">产量趋势采样点 48 个（明细见下方折线与设备对比表）。</p><svg width="720" height="120" xmlns="http://www.w3.org/2000/svg"><polyline fill="none" stroke="#2b6cb0" stroke-width="2" points="0.0,33.3 15.3,24.0 30.6,56.5 46.0,26.3 61.3,58.8 76.6,40.2 91.9,44.9 107.2,47.2 122.6,58.8 137.9,24.0 153.2,61.2 168.5,40.2 183.8,54.2 199.1,33.3 214.5,65.8 229.8,54.2 245.1,17.0 260.4,42.6 275.7,30.9 291.1,40.2 306.4,75.1 321.7,26.3 337.0,10.0 352.3,89.1 367.7,93.7 383.0,28.6 398.3,65.8 413.6,70.5 428.9,110.0 444.3,47.2 459.6,51.9 474.9,56.5 490.2,42.6 505.5,28.6 520.9,47.2 536.2,28.6 551.5,35.6 566.8,35.6 582.1,40.2 597.4,56.5 612.8,58.8 628.1,56.5 643.4,58.8 658.7,54.2 674.0,26.3 689.4,58.8 704.7,72.8 720.0,65.8"/></svg>
+  <table>
+    <tr><th>设备</th><th>产线</th><th>产量</th><th>合格</th><th>良率%</th><th>告警</th><th>灯态</th></tr>
+    
+    <tr><td>DEV-02</td><td>二号产线</td><td>676</td>
+      <td>623</td><td>92.16</td><td>3</td>
+      <td><span class="pill error">红灯</span></td></tr>
+    
+    <tr><td>DEV-03</td><td>三号产线</td><td>607</td>
+      <td>558</td><td>91.93</td><td>4</td>
+      <td><span class="pill error">红灯</span></td></tr>
+    
+    <tr><td>DEV-04</td><td>N4号产线</td><td>597</td>
+      <td>557</td><td>93.3</td><td>3</td>
+      <td><span class="pill error">红灯</span></td></tr>
+    
+    <tr><td>DEV-01</td><td>一号产线</td><td>582</td>
+      <td>537</td><td>92.27</td><td>4</td>
+      <td><span class="pill error">红灯</span></td></tr>
+    
+  </table>
+
+  <h2>三、异常识别</h2>
+  <p class="meta">
+    超阈值记录共 14 条（温度 &gt; 90.0℃
+    或振动 &gt; 4.5 mm/s），以下列前 5 条并附处置建议。
+  </p>
+  <table>
+    <tr><th>时间</th><th>设备</th><th>温度</th><th>振动</th><th>原因</th><th>处置建议</th></tr>
+    
+    <tr><td>2026-04-01 14:00:00</td><td>DEV-01</td><td class="error">85.57</td>
+      <td class="error">5.955</td><td>vib,offline</td><td>振动 5.955 mm/s &gt; 限值 4.500 mm/s：疑似不平衡/轴承磨损/地脚松动。建议：①复检地脚螺栓扭矩；②安排动平衡；③连续 3 点超标即换轴承并录台账。；设备状态 IDLE（非在线）：建议核对供电/通信链路，确认是否为计划内停机。</td></tr>
+    
+    <tr><td>2026-04-01 10:00:00</td><td>DEV-01</td><td class="error">84.5</td>
+      <td class="error">5.859</td><td>vib</td><td>振动 5.859 mm/s &gt; 限值 4.500 mm/s：疑似不平衡/轴承磨损/地脚松动。建议：①复检地脚螺栓扭矩；②安排动平衡；③连续 3 点超标即换轴承并录台账。</td></tr>
+    
+    <tr><td>2026-04-01 22:30:00</td><td>DEV-02</td><td class="error">46.58</td>
+      <td class="error">5.708</td><td>vib</td><td>振动 5.708 mm/s &gt; 限值 4.500 mm/s：疑似不平衡/轴承磨损/地脚松动。建议：①复检地脚螺栓扭矩；②安排动平衡；③连续 3 点超标即换轴承并录台账。</td></tr>
+    
+    <tr><td>2026-04-01 20:30:00</td><td>DEV-02</td><td class="error">72.4</td>
+      <td class="error">5.687</td><td>vib</td><td>振动 5.687 mm/s &gt; 限值 4.500 mm/s：疑似不平衡/轴承磨损/地脚松动。建议：①复检地脚螺栓扭矩；②安排动平衡；③连续 3 点超标即换轴承并录台账。</td></tr>
+    
+    <tr><td>2026-04-01 11:00:00</td><td>DEV-03</td><td class="error">53.51</td>
+      <td class="error">5.651</td><td>vib,offline</td><td>振动 5.651 mm/s &gt; 限值 4.500 mm/s：疑似不平衡/轴承磨损/地脚松动。建议：①复检地脚螺栓扭矩；②安排动平衡；③连续 3 点超标即换轴承并录台账。；设备状态 IDLE（非在线）：建议核对供电/通信链路，确认是否为计划内停机。</td></tr>
+    
+  </table>
+
+  <h2>四、数据附表</h2>
+  <p class="meta">末 48 行明细，窗口共 48 行（层数由 config/report.tail_rows 控制）。</p>
+  <table>
+    <tr><th>ts</th><th>device_id</th><th>line</th><th>output</th><th>ok_qty</th><th>yield_pct</th><th>temp</th><th>vib</th><th>status</th></tr>
+    
+    <tr><td>2026-04-01 00:00:00</td><td>DEV-01</td><td>一号产线</td><td>58</td><td>51</td><td>87.93</td><td>80.23</td><td>5.434</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 00:30:00</td><td>DEV-02</td><td>二号产线</td><td>62</td><td>54</td><td>87.1</td><td>72.32</td><td>2.343</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 01:00:00</td><td>DEV-03</td><td>三号产线</td><td>48</td><td>47</td><td>97.92</td><td>47.26</td><td>3.724</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 01:30:00</td><td>DEV-04</td><td>N4号产线</td><td>61</td><td>57</td><td>93.44</td><td>58.84</td><td>5.187</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 02:00:00</td><td>DEV-01</td><td>一号产线</td><td>47</td><td>46</td><td>97.87</td><td>53.11</td><td>1.613</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 02:30:00</td><td>DEV-02</td><td>二号产线</td><td>55</td><td>53</td><td>96.36</td><td>74.03</td><td>1.94</td><td>IDLE</td></tr>
+    
+    <tr><td>2026-04-01 03:00:00</td><td>DEV-03</td><td>三号产线</td><td>53</td><td>51</td><td>96.23</td><td>70.75</td><td>5.412</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 03:30:00</td><td>DEV-04</td><td>N4号产线</td><td>52</td><td>50</td><td>96.15</td><td>58.18</td><td>3.726</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 04:00:00</td><td>DEV-01</td><td>一号产线</td><td>47</td><td>41</td><td>87.23</td><td>61.5</td><td>2.097</td><td>IDLE</td></tr>
+    
+    <tr><td>2026-04-01 04:30:00</td><td>DEV-02</td><td>二号产线</td><td>62</td><td>57</td><td>91.94</td><td>87.77</td><td>1.632</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 05:00:00</td><td>DEV-03</td><td>三号产线</td><td>46</td><td>40</td><td>86.96</td><td>74.3</td><td>4.523</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 05:30:00</td><td>DEV-04</td><td>N4号产线</td><td>55</td><td>52</td><td>94.55</td><td>73.01</td><td>4.775</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 06:00:00</td><td>DEV-01</td><td>一号产线</td><td>49</td><td>48</td><td>97.96</td><td>64.24</td><td>1.17</td><td>IDLE</td></tr>
+    
+    <tr><td>2026-04-01 06:30:00</td><td>DEV-02</td><td>二号产线</td><td>58</td><td>52</td><td>89.66</td><td>76.78</td><td>3.919</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 07:00:00</td><td>DEV-03</td><td>三号产线</td><td>44</td><td>40</td><td>90.91</td><td>57.24</td><td>2.519</td><td>DOWN</td></tr>
+    
+    <tr><td>2026-04-01 07:30:00</td><td>DEV-04</td><td>N4号产线</td><td>49</td><td>47</td><td>95.92</td><td>78.23</td><td>1.829</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 08:00:00</td><td>DEV-01</td><td>一号产线</td><td>65</td><td>60</td><td>92.31</td><td>62.35</td><td>3.58</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 08:30:00</td><td>DEV-02</td><td>二号产线</td><td>54</td><td>51</td><td>94.44</td><td>60.96</td><td>5.289</td><td>DOWN</td></tr>
+    
+    <tr><td>2026-04-01 09:00:00</td><td>DEV-03</td><td>三号产线</td><td>59</td><td>53</td><td>89.83</td><td>48.9</td><td>1.883</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 09:30:00</td><td>DEV-04</td><td>N4号产线</td><td>55</td><td>51</td><td>92.73</td><td>48.85</td><td>2.955</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 10:00:00</td><td>DEV-01</td><td>一号产线</td><td>40</td><td>36</td><td>90.0</td><td>84.5</td><td>5.859</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 10:30:00</td><td>DEV-02</td><td>二号产线</td><td>61</td><td>60</td><td>98.36</td><td>68.01</td><td>4.425</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 11:00:00</td><td>DEV-03</td><td>三号产线</td><td>68</td><td>61</td><td>89.71</td><td>53.51</td><td>5.651</td><td>IDLE</td></tr>
+    
+    <tr><td>2026-04-01 11:30:00</td><td>DEV-04</td><td>N4号产线</td><td>34</td><td>30</td><td>88.24</td><td>71.26</td><td>3.518</td><td>IDLE</td></tr>
+    
+    <tr><td>2026-04-01 12:00:00</td><td>DEV-01</td><td>一号产线</td><td>32</td><td>28</td><td>87.5</td><td>80.22</td><td>4.912</td><td>DOWN</td></tr>
+    
+    <tr><td>2026-04-01 12:30:00</td><td>DEV-02</td><td>二号产线</td><td>60</td><td>52</td><td>86.67</td><td>77.96</td><td>4.059</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 13:00:00</td><td>DEV-03</td><td>三号产线</td><td>44</td><td>38</td><td>86.36</td><td>70.57</td><td>1.478</td><td>DOWN</td></tr>
+    
+    <tr><td>2026-04-01 13:30:00</td><td>DEV-04</td><td>N4号产线</td><td>42</td><td>38</td><td>90.48</td><td>74.73</td><td>3.781</td><td>IDLE</td></tr>
+    
+    <tr><td>2026-04-01 14:00:00</td><td>DEV-01</td><td>一号产线</td><td>25</td><td>23</td><td>92.0</td><td>85.57</td><td>5.955</td><td>IDLE</td></tr>
+    
+    <tr><td>2026-04-01 14:30:00</td><td>DEV-02</td><td>二号产线</td><td>52</td><td>48</td><td>92.31</td><td>61.89</td><td>2.325</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 15:00:00</td><td>DEV-03</td><td>三号产线</td><td>50</td><td>48</td><td>96.0</td><td>70.88</td><td>4.929</td><td>IDLE</td></tr>
+    
+    <tr><td>2026-04-01 15:30:00</td><td>DEV-04</td><td>N4号产线</td><td>48</td><td>45</td><td>93.75</td><td>74.58</td><td>1.177</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 16:00:00</td><td>DEV-01</td><td>一号产线</td><td>54</td><td>50</td><td>92.59</td><td>58.42</td><td>3.607</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 16:30:00</td><td>DEV-02</td><td>二号产线</td><td>60</td><td>55</td><td>91.67</td><td>73.31</td><td>3.223</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 17:00:00</td><td>DEV-03</td><td>三号产线</td><td>52</td><td>50</td><td>96.15</td><td>72.77</td><td>4.218</td><td>DOWN</td></tr>
+    
+    <tr><td>2026-04-01 17:30:00</td><td>DEV-04</td><td>N4号产线</td><td>60</td><td>57</td><td>95.0</td><td>69.5</td><td>3.292</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 18:00:00</td><td>DEV-01</td><td>一号产线</td><td>57</td><td>51</td><td>89.47</td><td>49.45</td><td>3.41</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 18:30:00</td><td>DEV-02</td><td>二号产线</td><td>57</td><td>55</td><td>96.49</td><td>61.31</td><td>3.684</td><td>IDLE</td></tr>
+    
+    <tr><td>2026-04-01 19:00:00</td><td>DEV-03</td><td>三号产线</td><td>55</td><td>50</td><td>90.91</td><td>75.66</td><td>1.167</td><td>DOWN</td></tr>
+    
+    <tr><td>2026-04-01 19:30:00</td><td>DEV-04</td><td>N4号产线</td><td>48</td><td>44</td><td>91.67</td><td>65.35</td><td>2.64</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 20:00:00</td><td>DEV-01</td><td>一号产线</td><td>47</td><td>43</td><td>91.49</td><td>82.04</td><td>2.794</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 20:30:00</td><td>DEV-02</td><td>二号产线</td><td>48</td><td>44</td><td>91.67</td><td>72.4</td><td>5.687</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 21:00:00</td><td>DEV-03</td><td>三号产线</td><td>47</td><td>42</td><td>89.36</td><td>83.19</td><td>3.483</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 21:30:00</td><td>DEV-04</td><td>N4号产线</td><td>49</td><td>47</td><td>95.92</td><td>60.54</td><td>5.238</td><td>DOWN</td></tr>
+    
+    <tr><td>2026-04-01 22:00:00</td><td>DEV-01</td><td>一号产线</td><td>61</td><td>60</td><td>98.36</td><td>62.13</td><td>1.127</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 22:30:00</td><td>DEV-02</td><td>二号产线</td><td>47</td><td>42</td><td>89.36</td><td>46.58</td><td>5.708</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 23:00:00</td><td>DEV-03</td><td>三号产线</td><td>41</td><td>38</td><td>92.68</td><td>83.63</td><td>2.17</td><td>RUN</td></tr>
+    
+    <tr><td>2026-04-01 23:30:00</td><td>DEV-04</td><td>N4号产线</td><td>44</td><td>39</td><td>88.64</td><td>58.89</td><td>1.604</td><td>RUN</td></tr>
+    
+  </table>
+
+  <h2>附：列级出处与运行说明</h2>
+  <table>
+    <tr><th>列</th><th>出处</th></tr>
+    
+    <tr><td>device_id</td><td>合成·seed=2026</td></tr>
+    
+    <tr><td>line</td><td>合成·seed=2026</td></tr>
+    
+    <tr><td>ok_qty</td><td>合成·seed=2026</td></tr>
+    
+    <tr><td>output</td><td>合成·seed=2026</td></tr>
+    
+    <tr><td>status</td><td>合成·seed=2026</td></tr>
+    
+    <tr><td>temp</td><td>合成·seed=2026</td></tr>
+    
+    <tr><td>ts</td><td>合成·seed=2026</td></tr>
+    
+    <tr><td>vib</td><td>合成·seed=2026</td></tr>
+    
+    <tr><td>yield_pct</td><td>合成·seed=2026</td></tr>
+    
+  </table>
+  <footer>
+    HTML 渲染路径：Jinja2 3.1.6（StrictUndefined+autoescape）<br>
+    可选依赖实况：已安装(原生启用): streamlit, plotly, jinja2, reportlab, pandas, yaml ｜ 缺失(降级兜底): 无<br>
+    交互仪表盘：streamlit 1.58.0 已安装：`streamlit run app.py` 起真仪表盘；离线无头验证入口 `python run.py --app-check`（streamlit.testing.v1.AppTest 执行同一份 app.py）<br>
+    日报生成耗时档位：&lt;1s（精确值见 output/timing.txt；预算
+    120.0s，C 层要求 &lt; 2 分钟 → 达标）
+  </footer>
+</body>
+</html>

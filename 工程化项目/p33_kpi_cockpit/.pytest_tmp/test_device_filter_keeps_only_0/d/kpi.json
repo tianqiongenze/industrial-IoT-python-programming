@@ -1,0 +1,155 @@
+{
+  "window": {
+    "start": "2026-04-01",
+    "end": "2026-05-12",
+    "devices": [
+      "DEV-01",
+      "DEV-02"
+    ],
+    "rows_all": 2000,
+    "rows_window": 1000,
+    "days": 42
+  },
+  "kpis": [
+    {
+      "value": 50941,
+      "text": "50,941",
+      "raw": 50941,
+      "total": null,
+      "name": "总产量",
+      "delta": "",
+      "tone": "ok"
+    },
+    {
+      "value": 92.39,
+      "text": "92.39%",
+      "raw": 92.39,
+      "total": null,
+      "name": "平均良率",
+      "delta": "",
+      "tone": "warn"
+    },
+    {
+      "value": 2,
+      "text": "2/2",
+      "raw": 2,
+      "total": 2,
+      "name": "设备在线数",
+      "delta": "",
+      "tone": "ok"
+    },
+    {
+      "value": 287,
+      "text": "287",
+      "raw": 287,
+      "total": null,
+      "name": "今日告警数",
+      "delta": "",
+      "tone": "error"
+    },
+    {
+      "value": 0.5054,
+      "text": "50.5%",
+      "raw": 0.5054,
+      "total": null,
+      "name": "效率对标",
+      "delta": "",
+      "tone": "error"
+    },
+    {
+      "value": 83.27,
+      "text": "83.27%",
+      "raw": 83.27,
+      "total": null,
+      "name": "OEE均值",
+      "delta": "",
+      "tone": "ok"
+    },
+    {
+      "value": 95.52,
+      "text": "95.52%",
+      "raw": 95.52,
+      "total": null,
+      "name": "计划达成率",
+      "delta": "",
+      "tone": "ok"
+    },
+    {
+      "value": 70.26,
+      "text": "70.26 ℃",
+      "raw": 70.26,
+      "total": null,
+      "name": "平均温度",
+      "delta": "",
+      "tone": "ok"
+    },
+    {
+      "value": 5.994,
+      "text": "5.994 mm/s",
+      "raw": 5.994,
+      "total": null,
+      "name": "最高振动",
+      "delta": "",
+      "tone": "error"
+    }
+  ],
+  "source": "内置合成数据（未找到 clean.csv，已尝试 4 个候选路径；seed=2026，参数见 config/data/synth）",
+  "gauge": {
+    "value": 92.39,
+    "delta": -2.61,
+    "tone": "warn"
+  },
+  "ledger": [
+    {
+      "line": "一号产线",
+      "planned": 960,
+      "produced": 912,
+      "good": 896,
+      "oee": 86.6,
+      "good_rate": 0.9825,
+      "plan_rate": 0.95
+    },
+    {
+      "line": "二号产线",
+      "planned": 840,
+      "produced": 806,
+      "good": 791,
+      "oee": 83.4,
+      "good_rate": 0.9814,
+      "plan_rate": 0.9595
+    },
+    {
+      "line": "三号产线",
+      "planned": 720,
+      "produced": 689,
+      "good": 655,
+      "oee": 79.8,
+      "good_rate": 0.9507,
+      "plan_rate": 0.9569
+    }
+  ],
+  "device_status": [
+    {
+      "device_id": "DEV-01",
+      "status": "RUN",
+      "alarms": 149,
+      "over_temp": 53,
+      "n": 500,
+      "tone": "error",
+      "light": "红灯"
+    },
+    {
+      "device_id": "DEV-02",
+      "status": "RUN",
+      "alarms": 138,
+      "over_temp": 39,
+      "n": 500,
+      "tone": "error",
+      "light": "红灯"
+    }
+  ],
+  "efficiency": {
+    "clip": 0.5054,
+    "raw": 0.5054
+  }
+}

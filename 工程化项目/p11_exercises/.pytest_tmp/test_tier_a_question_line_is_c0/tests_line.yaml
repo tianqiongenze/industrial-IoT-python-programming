@@ -1,0 +1,3 @@
+warn: 60.0
+danger: 90.0
+tests_per_question_min: 999

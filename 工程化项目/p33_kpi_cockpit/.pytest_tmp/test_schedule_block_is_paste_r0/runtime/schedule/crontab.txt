@@ -1,0 +1,1 @@
+15 6 * * * cd /Users/joelgong/PycharmProjects/ai-course-teaching-resources/03-Python程序设计-项目实战/工程化项目/p33_kpi_cockpit && /opt/anaconda3/bin/python run.py --schedule-fire --schedule-at 06:15 --config /Users/joelgong/PycharmProjects/ai-course-teaching-resources/03-Python程序设计-项目实战/工程化项目/p33_kpi_cockpit/config/rules.yaml >> output/schedule.log 2>&1

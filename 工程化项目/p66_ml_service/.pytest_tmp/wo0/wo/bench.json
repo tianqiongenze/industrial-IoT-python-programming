@@ -1,0 +1,17 @@
+{
+  "n_requests": 60,
+  "warmup": 2,
+  "warmup_first_ms": 8.899,
+  "mean_ms": 8.985,
+  "p50_ms": 8.876,
+  "p95_ms": 9.604,
+  "p99_ms": 9.793,
+  "max_ms": 9.804,
+  "qps": 111.3,
+  "client_timed": 60,
+  "requests_sent": 62,
+  "server_recorded": 62,
+  "records_match": true,
+  "note": "真实 HTTP 往返计时（本机临时端口，单并发顺序压测；验收口径看 p95 不看均值）",
+  "source": "首次运行/--bench 实测（进程内临时端口，端口留给 --serve）；其余运行读此缓存"
+}

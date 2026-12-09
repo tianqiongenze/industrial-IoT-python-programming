@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>每日生产分析报告 ｜ 2026-03-01~2026-03-01</title>
+  <style>
+    body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;margin:24px;color:#1a202c}
+    h1{font-size:20px;border-bottom:3px solid #2b6cb0;padding-bottom:6px}
+    h2{font-size:16px;margin-top:22px;color:#2b6cb0}
+    .meta{font-size:12px;color:#4a5568;line-height:1.7}
+    table{border-collapse:collapse;width:100%;font-size:12px;margin-top:8px}
+    th,td{border:1px solid #cbd5e0;padding:4px 6px;text-align:left}
+    th{background:#e6ecf5}
+    .cards{display:flex;flex-wrap:wrap;gap:10px}
+    .card{border:1px solid #cbd5e0;border-radius:8px;padding:8px 12px;min-width:150px}
+    .card b{display:block;font-size:11px;color:#718096;font-weight:normal}
+    .card span{font-size:20px;font-weight:bold}
+    .ok{color:#276749}.warn{color:#b7791f}.error{color:#c53030}
+    .pill{padding:1px 6px;border-radius:10px;font-size:11px;color:#fff}
+    .pill.ok{background:#276749}.pill.warn{background:#b7791f}.pill.error{background:#c53030}
+    footer{margin-top:24px;font-size:11px;color:#718096;border-top:1px dashed #cbd5e0}
+    @media (max-width:600px){body{margin:10px}.card span{font-size:16px}}
+  </style>
+</head>
+<body>
+  <h1>每日生产分析报告 ｜ 2026-03-01~2026-03-01</h1>
+  <p class="meta">
+    生成时间：未启用（加 --stamp 写入时间戳）<br>
+    数据源：外部 CSV: /Users/joelgong/PycharmProjects/ai-course-teaching-resources/03-Python程序设计-项目实战/工程化项目/p33_kpi_cockpit/.pytest_tmp/test_clean_source_path_end_to_0/clean.csv (sha256=5cef0f780696)<br>
+    KPI 口径（共 9 项，工单点名 5 项优先）：总产量、平均良率、设备在线数、今日告警数、效率对标、OEE均值、计划达成率、平均温度、最高振动
+  </p>
+
+  <h2>一、生产概览</h2>
+  <div class="cards">
+    
+    <div class="card"><b>总产量</b>
+      <span class="ok">200</span>
+      
+    </div>
+    
+    <div class="card"><b>平均良率</b>
+      <span class="warn">89.00%</span>
+      
+    </div>
+    
+    <div class="card"><b>设备在线数</b>
+      <span class="ok">2/2</span>
+      
+    </div>
+    
+    <div class="card"><b>今日告警数</b>
+      <span class="error">1</span>
+      
+    </div>
+    
+    <div class="card"><b>效率对标</b>
+      <span class="error">8.3%</span>
+      
+    </div>
+    
+    <div class="card"><b>OEE均值</b>
+      <span class="ok">83.27%</span>
+      
+    </div>
+    
+    <div class="card"><b>计划达成率</b>
+      <span class="ok">95.52%</span>
+      
+    </div>
+    
+    <div class="card"><b>平均温度</b>
+      <span class="ok">77.50 ℃</span>
+      
+    </div>
+    
+    <div class="card"><b>最高振动</b>
+      <span class="error">5.000 mm/s</span>
+      
+    </div>
+    
+  </div>
+  <p class="meta">
+    全量记录 2 行 ｜ 本报告窗口 2 行 ｜
+    覆盖设备 2 台 ｜ 合格合计 178 ｜
+    窗口良率 89.00% ｜ 在线 2/2 ｜
+    告警 1 ｜ 效率对标 8.3%
+  </p>
+
+  <h2>二、详细分析</h2>
+  <p class="meta">产量趋势采样点 2 个（明细见下方折线与设备对比表）。</p><svg width="720" height="120" xmlns="http://www.w3.org/2000/svg"><polyline fill="none" stroke="#2b6cb0" stroke-width="2" points="0.0,110.0 720.0,110.0"/></svg>
+  <table>
+    <tr><th>设备</th><th>产线</th><th>产量</th><th>合格</th><th>良率%</th><th>告警</th><th>灯态</th></tr>
+    
+    <tr><td>DEV-01</td><td>一号产线</td><td>100</td>
+      <td>98</td><td>98.0</td><td>0</td>
+      <td><span class="pill ok">绿灯</span></td></tr>
+    
+    <tr><td>DEV-02</td><td>二号产线</td><td>100</td>
+      <td>80</td><td>80.0</td><td>1</td>
+      <td><span class="pill error">红灯</span></td></tr>
+    
+  </table>
+
+  <h2>三、异常识别</h2>
+  <p class="meta">
+    超阈值记录共 1 条（温度 &gt; 90.0℃
+    或振动 &gt; 4.5 mm/s），以下列前 1 条并附处置建议。
+  </p>
+  <table>
+    <tr><th>时间</th><th>设备</th><th>温度</th><th>振动</th><th>原因</th><th>处置建议</th></tr>
+    
+    <tr><td>2026-03-01 08:30:00</td><td>DEV-02</td><td class="error">95.0</td>
+      <td class="error">5.0</td><td>temp,vib</td><td>温度 95.0℃ &gt; 限值 90.0℃：疑似散热不良/过载。建议：①核查冷却风机与滤网；②降载 10% 观察 30min；③若持续爬升，报设备组停机点检。；振动 5.000 mm/s &gt; 限值 4.500 mm/s：疑似不平衡/轴承磨损/地脚松动。建议：①复检地脚螺栓扭矩；②安排动平衡；③连续 3 点超标即换轴承并录台账。</td></tr>
+    
+  </table>
+
+  <h2>四、数据附表</h2>
+  <p class="meta">末 2 行明细，窗口共 2 行（层数由 config/report.tail_rows 控制）。</p>
+  <table>
+    <tr><th>ts</th><th>device_id</th><th>line</th><th>output</th><th>ok_qty</th><th>yield_pct</th><th>temp</th><th>vib</th><th>status</th></tr>
+    
+    <tr><td>2026-03-01 08:00:00</td><td>DEV-01</td><td>一号产线</td><td>100</td><td>98</td><td>98.0</td><td>60.0</td><td>2.0</td><td>RUN</td></tr>
+    
+    <tr><td>2026-03-01 08:30:00</td><td>DEV-02</td><td>二号产线</td><td>100</td><td>80</td><td>80.0</td><td>95.0</td><td>5.0</td><td>RUN</td></tr>
+    
+  </table>
+
+  <h2>附：列级出处与运行说明</h2>
+  <table>
+    <tr><th>列</th><th>出处</th></tr>
+    
+    <tr><td>device_id</td><td>文件原始</td></tr>
+    
+    <tr><td>line</td><td>派生·产线台账</td></tr>
+    
+    <tr><td>ok_qty</td><td>文件原始</td></tr>
+    
+    <tr><td>output</td><td>文件原始</td></tr>
+    
+    <tr><td>status</td><td>文件原始</td></tr>
+    
+    <tr><td>temp</td><td>文件原始</td></tr>
+    
+    <tr><td>ts</td><td>文件原始</td></tr>
+    
+    <tr><td>vib</td><td>文件原始</td></tr>
+    
+    <tr><td>yield_pct</td><td>派生·ok_qty/output</td></tr>
+    
+  </table>
+  <footer>
+    HTML 渲染路径：Jinja2 3.1.6（StrictUndefined+autoescape）<br>
+    可选依赖实况：已安装(原生启用): streamlit, plotly, jinja2, reportlab, pandas, yaml ｜ 缺失(降级兜底): 无<br>
+    交互仪表盘：streamlit 1.58.0 已安装：`streamlit run app.py` 起真仪表盘；离线无头验证入口 `python run.py --app-check`（streamlit.testing.v1.AppTest 执行同一份 app.py）<br>
+    日报生成耗时档位：&lt;1s（精确值见 output/timing.txt；预算
+    120.0s，C 层要求 &lt; 2 分钟 → 达标）
+  </footer>
+</body>
+</html>

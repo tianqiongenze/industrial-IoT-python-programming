@@ -1,0 +1,21 @@
+
+features_path: /Users/joelgong/PycharmProjects/ai-course-teaching-resources/03-Python程序设计-项目实战/工程化项目/p66_ml_service/.pytest_tmp/test_explain_topk_is_config_on0/none.npy
+labels_path: /Users/joelgong/PycharmProjects/ai-course-teaching-resources/03-Python程序设计-项目实战/工程化项目/p66_ml_service/.pytest_tmp/test_explain_topk_is_config_on0/none.npy
+teacher_model: /Users/joelgong/PycharmProjects/ai-course-teaching-resources/03-Python程序设计-项目实战/工程化项目/p66_ml_service/.pytest_tmp/test_explain_topk_is_config_on0/none.joblib
+p5_db: /Users/joelgong/PycharmProjects/ai-course-teaching-resources/03-Python程序设计-项目实战/工程化项目/p66_ml_service/.pytest_tmp/test_explain_topk_is_config_on0/none.db
+model_name: model_v1.joblib
+n_features: 30
+n_fallback: 120
+seed: 42
+test_size: 0.25
+cv_folds: 3
+min_f1: 0.80
+grid_n_estimators: [50]
+grid_max_depth: [4]
+port: 0
+host: "127.0.0.1"
+bench_requests: 12
+warmup: 2
+window_size: 24
+teacher_samples: 10
+explain_topk: 5

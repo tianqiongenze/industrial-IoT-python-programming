@@ -1,0 +1,391 @@
+{
+  "env": {
+    "python": "3.14.6",
+    "sklearn": "1.9.0",
+    "numpy": "2.4.6"
+  },
+  "data_source": "合成替代源：features.npy 缺失，seed=42 确定性生成（120×30）——报告与答辩口径须注明",
+  "evaluate": {
+    "n_train": 90,
+    "n_test": 30,
+    "best_model": "RF",
+    "comparison": {
+      "LR": {
+        "cv_folds": 3,
+        "cv_mean": 0.8746,
+        "cv_std": 0.0249,
+        "test_macro_f1": 0.8286,
+        "precision_normal": 0.8333,
+        "recall_normal": 0.7692,
+        "precision_wear": 0.8333,
+        "recall_wear": 0.8824,
+        "explain": {
+          "method": "coef_（正类=磨损，符号即影响方向）",
+          "k": 3,
+          "n_features": 30,
+          "top": [
+            {
+              "rank": 1,
+              "feature": "max",
+              "abs_value": 1.1802,
+              "signed_value": 1.1802
+            },
+            {
+              "rank": 2,
+              "feature": "crest",
+              "abs_value": 1.155313,
+              "signed_value": 1.155313
+            },
+            {
+              "rank": 3,
+              "feature": "ptp",
+              "abs_value": 1.11074,
+              "signed_value": 1.11074
+            }
+          ]
+        }
+      },
+      "RF": {
+        "cv_folds": 3,
+        "cv_mean": 0.8726,
+        "cv_std": 0.0329,
+        "test_macro_f1": 0.8942,
+        "precision_normal": 1.0,
+        "recall_normal": 0.7692,
+        "precision_wear": 0.85,
+        "recall_wear": 1.0,
+        "explain": {
+          "method": "feature_importances_",
+          "k": 3,
+          "n_features": 30,
+          "top": [
+            {
+              "rank": 1,
+              "feature": "crest",
+              "abs_value": 0.114404,
+              "signed_value": 0.114404
+            },
+            {
+              "rank": 2,
+              "feature": "max",
+              "abs_value": 0.096865,
+              "signed_value": 0.096865
+            },
+            {
+              "rank": 3,
+              "feature": "rms",
+              "abs_value": 0.090161,
+              "signed_value": 0.090161
+            }
+          ]
+        }
+      },
+      "GBM": {
+        "cv_folds": 3,
+        "cv_mean": 0.8445,
+        "cv_std": 0.0462,
+        "test_macro_f1": 0.8942,
+        "precision_normal": 1.0,
+        "recall_normal": 0.7692,
+        "precision_wear": 0.85,
+        "recall_wear": 1.0,
+        "explain": {
+          "method": "feature_importances_",
+          "k": 3,
+          "n_features": 30,
+          "top": [
+            {
+              "rank": 1,
+              "feature": "crest",
+              "abs_value": 0.362665,
+              "signed_value": 0.362665
+            },
+            {
+              "rank": 2,
+              "feature": "std",
+              "abs_value": 0.135543,
+              "signed_value": 0.135543
+            },
+            {
+              "rank": 3,
+              "feature": "max",
+              "abs_value": 0.126573,
+              "signed_value": 0.126573
+            }
+          ]
+        }
+      },
+      "RF-tuned": {
+        "cv_folds": 3,
+        "cv_mean": 0.8585,
+        "cv_std": 0.0,
+        "test_macro_f1": 0.8942,
+        "precision_normal": 1.0,
+        "recall_normal": 0.7692,
+        "precision_wear": 0.85,
+        "recall_wear": 1.0,
+        "explain": {
+          "method": "feature_importances_",
+          "k": 3,
+          "n_features": 30,
+          "top": [
+            {
+              "rank": 1,
+              "feature": "crest",
+              "abs_value": 0.137224,
+              "signed_value": 0.137224
+            },
+            {
+              "rank": 2,
+              "feature": "kurtosis",
+              "abs_value": 0.12405,
+              "signed_value": 0.12405
+            },
+            {
+              "rank": 3,
+              "feature": "max",
+              "abs_value": 0.088469,
+              "signed_value": 0.088469
+            }
+          ]
+        }
+      }
+    },
+    "grid_search": {
+      "param_grid": {
+        "n_estimators": [
+          50
+        ],
+        "max_depth": [
+          "4"
+        ]
+      },
+      "cv": 3,
+      "best_params": {
+        "max_depth": "4",
+        "n_estimators": "50"
+      },
+      "best_cv_score": 0.8585,
+      "top5_mean_test": [
+        {
+          "params": {
+            "max_depth": "4",
+            "n_estimators": "50"
+          },
+          "mean_test": 0.8585
+        }
+      ]
+    },
+    "confusion_matrix": [
+      [
+        10,
+        3
+      ],
+      [
+        0,
+        17
+      ]
+    ],
+    "test_macro_f1": 0.8942,
+    "classification_report_text": "              precision    recall  f1-score   support\n\n          正常     1.0000    0.7692    0.8696        13\n          磨损     0.8500    1.0000    0.9189        17\n\n    accuracy                         0.9000        30\n   macro avg     0.9250    0.8846    0.8942        30\nweighted avg     0.9150    0.9000    0.8975        30\n",
+    "feature_dim": 30,
+    "explain_topk": 3,
+    "explain_feature_source": "data.FEATURE_NAMES（真实数据集列序契约，非硬编码下标）"
+  },
+  "gate": {
+    "min_f1": 0.8,
+    "macro_f1": 0.8942,
+    "passed": true
+  },
+  "tiers": {
+    "D": true,
+    "C": true,
+    "B": true,
+    "A": true
+  },
+  "workorder_tiers": {
+    "D": true,
+    "C": false,
+    "B": true,
+    "A": false
+  },
+  "workorder_rows": {
+    "D": "诊断模型F1≥0.80并保存；推理服务可调通",
+    "C": "接入数据库联动；延迟记录完整",
+    "B": "模型对比+调参记录；服务异常处理(404/参数错)",
+    "A": "优秀+ONNX导出或版本对比实验；P7综合项目立项书"
+  },
+  "workorder_evidence": {
+    "error_probes": 8,
+    "error_probes_ok": 8,
+    "codes_seen": [
+      200,
+      400,
+      404
+    ],
+    "error_cases_ok": 6,
+    "latency_client_timed": 12,
+    "latency_server_recorded": 14,
+    "latency_records_match": true,
+    "min_latency_records": 50,
+    "onnx_available": false,
+    "version_compared": 0,
+    "version_agreement": 0
+  },
+  "workorder_unmeasured": {
+    "D": [
+      "PEP 8 与注释规范（本项目由 CI lint 侧取证，报告不判）"
+    ],
+    "C": [
+      "延迟的绝对阈值：工单 P6 未给毫秒上限，故本节只判「记录是否完整」，不判快慢"
+    ],
+    "B": [
+      "生产级 ASGI 服务的异常中间件（本项目用标准库 http.server，400/404 分支已逐条实测，见 docs/03 决策矩阵）"
+    ],
+    "A": [
+      "P7 综合项目立项书（交付物在 P7 工程，不在本项目内，见 ../p77 与 docs/07）"
+    ]
+  },
+  "workorder_lines": [
+    "工单及格(D)「诊断模型F1≥0.80并保存；推理服务可调通」: 测试集 macro-F1=0.8942 ≥ 门禁 0.80｜model_v1.joblib + manifest 已落盘｜服务真打一发：/health 与 /predict 均 200（客户端共发 14 次）→ 本节实测项 通过｜未实测项：PEP 8 与注释规范（本项目由 CI lint 侧取证，报告不判）",
+    "工单良好(C)「接入数据库联动；延迟记录完整」: P5 库联动回写 diagnosis 2 条｜延迟记录完整：客户端共发 14 次（含 warmup 2 次）逐条计时 12 条，服务端 stats 同步记录 14 条（两边条数相等=True），计时条数 ≥ 阈值 50（config: min_latency_records）且 mean/p50/p95/p99/max 六项齐备 → 本节实测项 有未通过项｜未实测项：延迟的绝对阈值：工单 P6 未给毫秒上限，故本节只判「记录是否完整」，不判快慢",
+    "工单优秀(B)「模型对比+调参记录；服务异常处理(404/参数错)」: 对比模型 4 个（GBM/LR/RF/RF-tuned）｜GridSearch best_params={'max_depth': '4', 'n_estimators': '50'}｜异常分支逐条实测：探针 8 条全 通过，其中 400/404 类 6/6 条按契约返回（实到状态码 200/400/404）→ 本节实测项 通过｜未实测项：生产级 ASGI 服务的异常中间件（本项目用标准库 http.server，400/404 分支已逐条实测，见 docs/03 决策矩阵）",
+    "工单超优(A)「优秀+ONNX导出或版本对比实验；P7综合项目立项书」: 前置优秀档=通过｜ONNX 导出=不可得（离线无 skl2onnx，如实报告）｜版本对比实验：教师包 缺失 与本轮 model_v1.joblib 在同一批 0 条特征上逐条比预测，一致 0 条（不一致行 无）→ 本节实测项 有未通过项｜未实测项：P7 综合项目立项书（交付物在 P7 工程，不在本项目内，见 ../p77 与 docs/07）",
+    "档位口径说明 : 课堂阶梯（D 示例跑通 / C F1≥0.80 并保存 / B 对比+调参+联动 / A 三维评价）与工单四档（及格/良好/优秀/超优）字母不同源——课堂 C 层≈工单及格、课堂 B 层横跨工单良好与优秀，工单优秀的『服务异常处理(404/参数错)』与超优的『版本对比实验』只在本节取证；本节判「达标」仅限实测项，未实测项一律点名。"
+  ],
+  "runtime_files": {
+    "train_timing": "runtime/train_timing.json",
+    "note": "墙钟训练计时数值只存于该 runtime 路径文件，不写入 output/ 任何产物"
+  },
+  "manifest": {
+    "model_name": "model_v1.joblib",
+    "version_note": "model_v1.joblib：P6 五步流训练产物（划分→训练→CV→GridSearch→落盘）",
+    "estimator": "RF",
+    "sklearn": "1.9.0",
+    "numpy": "2.4.6",
+    "python": "3.14.6",
+    "trained_at_utc": "2026-12-09T03:29:31",
+    "data_source": "合成替代源：features.npy 缺失，seed=42 确定性生成（120×30）——报告与答辩口径须注明",
+    "n_features": 30,
+    "feature_names": [
+      "mean",
+      "std",
+      "max",
+      "ptp",
+      "rms",
+      "var",
+      "abs_mean",
+      "crest",
+      "kurtosis",
+      "clearance",
+      "skewness",
+      "cv",
+      "shape_factor",
+      "impulse_factor",
+      "zero_crossing_rate",
+      "dom_freq",
+      "f2",
+      "f3",
+      "spec_energy",
+      "spec_centroid",
+      "spec_var",
+      "bandwidth",
+      "half_power_bw",
+      "energy_ratio_0_20hz",
+      "spec_rolloff",
+      "rms_freq",
+      "spectral_flatness",
+      "spectral_skewness",
+      "spectral_kurtosis",
+      "entropy"
+    ],
+    "seed": 42,
+    "metrics": {
+      "test_macro_f1": 0.8942,
+      "confusion_matrix": [
+        [
+          10,
+          3
+        ],
+        [
+          0,
+          17
+        ]
+      ],
+      "grid_best_params": {
+        "max_depth": "4",
+        "n_estimators": "50"
+      }
+    },
+    "gate_min_f1": 0.8,
+    "gate_passed": true
+  },
+  "teacher": {
+    "available": false,
+    "reason": "教师模型包缺失: /Users/joelgong/PycharmProjects/ai-course-teaching-resources/03-Python程序设计-项目实战/工程化项目/p66_ml_service/.pytest_tmp/test_no_bench_keeps_output_byt0/none.joblib（如实报告，不伪造）"
+  },
+  "p5_link": {
+    "origin": "内置同构替代库（P5 仓库不存在，seed=42 确定性生成）",
+    "diagnosed_records": 2,
+    "devices": [
+      {
+        "device": "DEV-01",
+        "area": "替代车间1",
+        "record_id": 96,
+        "window_used": 24,
+        "prediction": 1,
+        "proba_wear": 0.855,
+        "label": "磨损"
+      },
+      {
+        "device": "DEV-02",
+        "area": "替代车间2",
+        "record_id": 192,
+        "window_used": 24,
+        "prediction": 1,
+        "proba_wear": 0.895,
+        "label": "磨损"
+      }
+    ],
+    "feature_order_check": {
+      "expected": 30,
+      "actual": 30,
+      "aligned": true,
+      "unique": true
+    },
+    "copy_db": "warehouse_diagnosis.db"
+  },
+  "bench": {
+    "n_requests": 12,
+    "warmup": 2,
+    "warmup_first_ms": 9.191,
+    "mean_ms": 9.639,
+    "p50_ms": 9.589,
+    "p95_ms": 10.665,
+    "p99_ms": 11.195,
+    "max_ms": 11.328,
+    "qps": 103.7,
+    "client_timed": 12,
+    "requests_sent": 14,
+    "server_recorded": 14,
+    "records_match": true,
+    "note": "真实 HTTP 往返计时（本机临时端口，单并发顺序压测；验收口径看 p95 不看均值）",
+    "source": "首次运行/--bench 实测（进程内临时端口，端口留给 --serve）；其余运行读此缓存"
+  },
+  "onnx": {
+    "available": false,
+    "reason": "当前课程环境未安装 skl2onnx（离线不可装）：No module named 'skl2onnx'；导出路径已实现并由导入探测保护，装上后即可运行",
+    "planned_opset": 17
+  },
+  "service_contract": {
+    "endpoints": [
+      "GET /health（真推理一发）",
+      "POST /predict（JSON features 30维）"
+    ],
+    "errors": {
+      "400": "非JSON/缺features/维度不符/NaN",
+      "404": "未知路径"
+    },
+    "cli": "python run.py --serve （config port=0）"
+  }
+}
