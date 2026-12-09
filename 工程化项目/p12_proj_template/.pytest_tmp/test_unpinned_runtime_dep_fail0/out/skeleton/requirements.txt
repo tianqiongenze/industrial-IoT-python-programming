@@ -1,3 +1,0 @@
-# pump-ops 运行依赖（每行钉版本下限 >= 或 ==）
-numpy
-pandas>=1.5

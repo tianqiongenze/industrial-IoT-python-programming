@@ -1,4 +1,0 @@
-temperature:
-  samples: [25.0]
-warn: 10.0
-danger: 20.0
