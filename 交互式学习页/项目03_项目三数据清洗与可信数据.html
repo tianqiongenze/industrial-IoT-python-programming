@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>项目三 数据清洗与可信数据 · 交互式学习资料 2.0</title>
+<style>
+:root{--p:#1B4F72;--p2:#2874A6;--a:#E67E22;--ink:#212121;--muted:#5D6D7E;--bg:#F4F7FA;--bd:#CBD5E1;--ok:#2E7D46}
+*{box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);max-width:980px;margin:0 auto;padding:16px 18px 48px;line-height:1.6}
+.breadcrumb{font-size:.86em;color:var(--muted);margin-bottom:10px}
+.breadcrumb a{color:var(--p2);text-decoration:none}
+.breadcrumb a:hover{text-decoration:underline}
+.proj-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin:12px 0 18px;padding:10px 12px;background:#fff;border:1px solid var(--bd);border-radius:10px}
+.nav-btn{display:inline-block;padding:6px 12px;border-radius:6px;background:#EBF1F7;color:var(--p);text-decoration:none;font-size:.88em;font-weight:600}
+.nav-btn:hover{background:var(--p);color:#fff}
+.nav-btn.nav-home{background:var(--p);color:#fff}
+.nav-btn.disabled{background:#F1F5F9;color:#94A3B8;pointer-events:none}
+header.hero{background:linear-gradient(135deg,#1B4F72,#2874A6);color:#fff;padding:20px 22px;border-radius:12px;margin-bottom:18px}
+header.hero h1{margin:0 0 8px;font-size:1.45em;line-height:1.35}
+header.hero .meta{margin:0;font-size:.88em;color:#D6EAF8}
+section.panel,.widget-box{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+h2{color:var(--p);font-size:1.12em;margin:0 0 12px;padding-bottom:6px;border-bottom:2px solid #EBF1F7}
+code{font-family:"Menlo","Consolas",monospace;font-size:.9em;background:#F4F6F8;color:#B03A2E;padding:1px 5px;border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{perspective:900px;position:relative;height:215px;cursor:pointer}
+.face{position:absolute;inset:0;backface-visibility:hidden;transition:transform .42s;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px 14px;overflow-y:auto;display:flex;flex-direction:column;justify-content:space-between}
+.front{transform:rotateY(0)}
+.back{transform:rotateY(180deg);background:#FFF8EE;border-color:#F5CBA7}
+.card.flip .front{transform:rotateY(180deg)}
+.card.flip .back{transform:rotateY(0)}
+.tag{display:inline-block;align-self:flex-start;background:var(--p);color:#fff;border-radius:5px;padding:2px 8px;font-size:.78em;font-weight:600}
+.tag-warn{background:#C0392B}
+.card-title{font-weight:700;color:var(--p);margin:6px 0 4px;font-size:.98em}
+.card-body{margin:4px 0;font-size:.9em}
+.scene{color:var(--muted);font-size:.83em;margin:4px 0}
+.hint{color:var(--a);font-size:.78em;text-align:right;margin:4px 0 0}
+ol.steps{padding-left:1.3em;margin:0}
+ol.steps li{margin:8px 0}
+ol.steps label{cursor:pointer;display:flex;gap:8px;align-items:flex-start}
+.prog{color:var(--ok);font-weight:700;margin:10px 0 0;font-size:.95em}
+.quiz{border:1px solid #E2E8F0;border-radius:8px;padding:12px 14px;margin-bottom:10px;background:#FAFBFD}
+.q-title{margin:0 0 8px}
+.ans{background:#EEF4FB;border-left:4px solid var(--p);padding:8px 12px;border-radius:4px;margin:8px 0}
+button{background:var(--p);color:#fff;border:0;border-radius:6px;padding:6px 14px;cursor:pointer;font-size:.88em}
+button:hover{background:var(--p2)}
+.selfgrade{margin-top:8px;font-size:.9em}
+.selfgrade label{margin-right:10px;padding:3px 8px;border-radius:5px;display:inline-block;cursor:pointer}
+.wp-wrap{overflow-x:auto}
+table.wp{width:100%;border-collapse:collapse;min-width:540px}
+table.wp td,table.wp th{border:1px solid var(--bd);padding:8px;vertical-align:top;font-size:.9em}
+.wp-name{white-space:nowrap;font-weight:700;background:#EBF1F7;color:var(--p)}
+.wp-q{color:var(--muted);width:32%}
+textarea{width:100%;min-height:48px;font-family:inherit;border:1px solid #CBD5E1;border-radius:6px;padding:6px;resize:vertical}
+.note{background:#FFF9EC;border:1px solid #E3D5A8;padding:10px 14px;border-radius:8px;font-size:.88em;color:#5D4E26}
+.w-desc{font-size:.92em;color:var(--muted);margin:0 0 10px}
+.w-controls input[type="range"]{width:100%;margin:8px 0}
+.w-btns{display:flex;flex-wrap:wrap;gap:6px}
+.w-btns button{background:#EBF1F7;color:var(--p);font-weight:600;padding:5px 10px}
+.w-btns button:hover{background:var(--p);color:#fff}
+.w-code{background:#F4F6F8;border-left:4px solid var(--p);padding:10px 12px;border-radius:6px;font-family:"Menlo","Consolas",monospace;font-size:.85em;overflow-x:auto;margin:8px 0 0}
+@media (max-width: 640px){
+  body{padding:10px 10px 36px}
+  header.hero h1{font-size:1.2em}
+  .proj-nav{flex-direction:column;align-items:stretch}
+  .nav-btn{text-align:center}
+  .grid{grid-template-columns:1fr}
+  .card{height:200px}
+}
+</style>
+</head>
+<body>
+<div class="breadcrumb">
+  <a href="../../智慧职教课程门户_原型.html">智慧职教课程总门户</a> &gt;
+  <a href="index.html">下册交互式学习资料目录</a> &gt;
+  <span>项目三 数据清洗与可信数据</span>
+</div>
+<nav class="proj-nav" aria-label="项目导航">
+  <a class="nav-btn" href="项目02_项目二工程化开发规范与项目模板.html">← 上一项目：项目二 工程化开发规范与项目模板</a>
+  <a class="nav-btn nav-home" href="index.html">返回下册目录</a>
+  <a class="nav-btn nav-portal" href="../../智慧职教课程门户_原型.html">课程总门户</a>
+  <a class="nav-btn" href="项目04_项目四NumPy向量化与特征工厂.html">下一项目：项目四 NumPy 向量化与特征 →</a>
+</nav>
+<header class="hero">
+  <h1>项目三 数据清洗与可信数据</h1>
+  <p class="meta">套书：下册《Python 项目实战（工业数据分析与应用）》｜周次：W03｜工程化仓库：<code>p21_pandas_clean</code>｜载体：重庆雅迪科技有限公司（教学改编场景）</p>
+</header>
+<!-- GC-MEDIA-START -->
+<div class="gc-media-grid">
+  <div class="gc-card">
+    <h3><span>本项目精讲微课（1080P 神经语音+字幕）</span><span class="gc-badge">离线即播</span></h3>
+    <video class="gc-video" controls preload="metadata" src="../04-微课视频/W03_知识卡片_Pandas 清洗管道.mp4">您的浏览器不支持 HTML5 视频播放。</video>
+    <p class="gc-fig-cap"><span>微课文件：<code>W03_知识卡片_Pandas 清洗管道.mp4</code></span><span>1080P · 广播级配音</span></p>
+  </div>
+  <div class="gc-card">
+    <h3><span>项目 03 核心原理与架构图（300 DPI 超清）</span><span class="gc-badge">点击全屏放大</span></h3>
+    <div class="gc-fig-wrap" onclick="gcZoom('../02-生成源与素材/figures/fig_l_03_1_pandas_clean.png')">
+      <img src="../02-生成源与素材/figures/fig_l_03_1_pandas_clean.png" alt="项目 03 核心原理与架构图（300 DPI 超清）" loading="lazy">
+    </div>
+    <p class="gc-fig-cap"><span>高清原图：<code>fig_l_03_1_pandas_clean.png</code></span><span>3450px · 300 DPI</span></p>
+  </div>
+</div>
+<!-- GC-MEDIA-END -->
+
+
+<section class="panel">
+  <h2>① 知识卡翻面自检（共 7 张 · 点击翻转）</h2>
+  <div class="grid">
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B01</div>
+    <p class="card-title">DataFrame 摸底体检</p>
+    <p class="card-body"><code>DataFrame</code> 是带行列索引的二维结构化数据表：<code>shape</code> 看行列规模，<code>info()</code> 查类型与非空数，<code>describe()</code> 查分布极值。</p>
+    <p class="scene">场景：拿到原始 CSV 数据后的第一动作——先做探索性体检（EDA），摸清缺失列与异常极值再动手清洗。</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：跳过体检直接写清洗代码——连哪列混入了字符串 <code>'N/A'</code> 都不清楚，清洗规则必然遗漏。</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B02</div>
+    <p class="card-title">缺失值处理三策略</p>
+    <p class="card-body">缺失值三招：<code>dropna()</code> 删除缺失行、<code>fillna()</code> 常量或统计量填充、<code>interpolate()</code> 按时间序列线性插值补齐。</p>
+    <p class="scene">场景：传感器短暂断线产生 <code>NaN</code> 时，时序连续物理量优先用 <code>interpolate()</code> 或主备列互补，避免直接删行打断采样节拍。</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：见 <code>NaN</code> 一律 <code>dropna()</code>——等间隔时序信号一旦删行会破坏时间轴，导致后续频域 FFT 失真。</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B03</div>
+    <p class="card-title">多格式时间戳统一</p>
+    <p class="card-body"><code>pd.to_datetime(..., errors="coerce")</code> 将多种日期字符串统一解析为标准 <code>datetime64</code>，无法解析的坏值转为 <code>NaT</code> 而不中断管道。</p>
+    <p class="scene">场景：多个车间系统导出的时间戳混用 <code>2026-09-01 08:00:00</code> 与 <code>2026/09/01 08:00</code> 等不同格式时进行标准化。</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：不加 <code>errors="coerce"</code>——遇到一条脏时间戳就抛出 <code>ValueError</code> 导致整条批处理任务崩溃。</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B04</div>
+    <p class="card-title">combine_first 主备列补洞</p>
+    <p class="card-body"><code>combine_first()</code> 如同主备双电源切换：主传感器列为缺失时自动取备份传感器同位置的有效读数，主列有效时保持不变。</p>
+    <p class="scene">场景：多格式时间解析结果合并，或主/备双传感器通道互补，是工业数据增强的标准手法。</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：补完洞后不复核剩余缺失率——若主备双通道同时断线，仍需统计残余 <code>NaN</code> 并转入插值或隔离策略。</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B05</div>
+    <p class="card-title">IQR 四分位距统计护栏</p>
+    <p class="card-body">IQR（四分位距）$= Q_3 - Q_1$，统计护栏上下界分别为 $Q_1 - 1.5\times\text{IQR}$ 与 $Q_3 + 1.5\times\text{IQR}$，基于排序位置对极端离群点天然免疫。</p>
+    <p class="scene">场景：识别振动尖峰或偏态分布中的统计离群点，比依赖均值/标准差的 $3\sigma$ 准则更稳健。</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：在含极端脏值（如 <code>9999</code>）的数据上直接用 $3\sigma$——极端值会把均值和标准差拉爆，反而掩盖正常异常。</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B06</div>
+    <p class="card-title">物理红线与统计护栏分级判定</p>
+    <p class="card-body">工业异常判定采用双闸门分级：物理红线（如 <code>temp &gt; 85.0</code> ℃）为<strong>硬越界直接隔离</strong>，IQR 护栏为<strong>统计异常标记复核</strong>；两道闸门取并集（<code> | </code>）识别风险行，仅两道均通过（<code>~flag_phys &amp; ~flag_iqr</code>）才放行进入可信集。</p>
+    <p class="scene">场景：既确保超出传感器物理量程的致命脏数据零放行，又防止将真实工艺瞬态尖峰盲目删除。</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：把异常剔除条件错写成“物理超限 AND 统计异常才剔除”——物理超限（如 <code>135.0</code> ℃）本身就是硬性异常，无论统计护栏是否触发都必须立即隔离。</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B07</div>
+    <p class="card-title">标准清洗四步顺序</p>
+    <p class="card-body">工业数据清洗必须严守依赖序：<strong>① 类型统一 → ② 去重 → ③ 缺失处理 → ④ 异常判定与隔离</strong>，顺序颠倒会导致统计量全面失真。</p>
+    <p class="scene">场景：任何时序或表格式工业数据集进入分析与建模前的标准化预处理流水线。</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：先算 IQR 异常再去重——重复上报的行会拉偏分位数 $Q_1/Q_3$ 与均值，导致异常护栏严重失真；务必先去重再算统计量。</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div></div>
+</section>
+<section class="panel">
+  <h2>② 任务实施核对清单（勾选自动保存进度）</h2>
+  <ol class="steps" id="steps"><li><label><input type="checkbox" onchange="prog()"> <span><strong>步骤 1（数据摸底预览）</strong>：在 <code>p21_pandas_clean</code> 目录下查看内置原始数据 <code>data/p21_raw.csv</code> 的列名、缺失分布与多格式时间戳情况：</span></label></li>
+<li><label><input type="checkbox" onchange="prog()"> <span><strong>步骤 2（实现标准四步清洗管道：类型统一 → 去重 → 缺失处理 → 物理红线/IQR 分级异常）</strong>：编写核心清洗模块，确保每一步产出明确计数并输出可追溯隔离表：</span></label></li>
+<li><label><input type="checkbox" onchange="prog()"> <span><strong>步骤 3（运行配套仓库全量流水线与自动化验收）</strong>：</span></label></li></ol>
+  <p class="prog" id="prog">实施进度：0 / 3</p>
+</section>
+<section class="panel">
+  <h2>③ 项目自测（先独立作答，再展开要点并自评）</h2>
+  
+<div class="quiz">
+  <p class="q-title"><strong>Q1.</strong> 缺失值处理的三大策略（删除、填充/插值、标记）分别适用于什么工业场景？</p>
+  <button type="button" class="btn-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示参考要点</button>
+  <p class="ans" style="display:none">删除适用于缺失极少且随机的非时序字段；线性插值/主备列互补适用于连续采样时序物理量；加 <code>is_missing</code> 标记列适用于“缺失本身携带故障信息（如设备掉线）”的场景。</p>
+  <div class="selfgrade" data-q="g0">自评：
+    <label><input type="radio" name="g0" value="A" onchange="grade(this,'A')"> 完全掌握</label>
+    <label><input type="radio" name="g0" value="B" onchange="grade(this,'B')"> 基本掌握</label>
+    <label><input type="radio" name="g0" value="C" onchange="grade(this,'C')"> 需复习</label>
+  </div>
+</div>
+
+<div class="quiz">
+  <p class="q-title"><strong>Q2.</strong> 为什么清洗流程必须坚持“先去重、再算 IQR 异常护栏”？</p>
+  <button type="button" class="btn-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示参考要点</button>
+  <p class="ans" style="display:none">大量重复上报的记录会改变样本排序分布，直接拉偏 $Q_1$、$Q_3$ 与四分位距，导致异常阈值失真。</p>
+  <div class="selfgrade" data-q="g1">自评：
+    <label><input type="radio" name="g1" value="A" onchange="grade(this,'A')"> 完全掌握</label>
+    <label><input type="radio" name="g1" value="B" onchange="grade(this,'B')"> 基本掌握</label>
+    <label><input type="radio" name="g1" value="C" onchange="grade(this,'C')"> 需复习</label>
+  </div>
+</div>
+
+<div class="quiz">
+  <p class="q-title"><strong>Q3.</strong> 一份合格的工业数据清洗报告必须包含哪些审计要素？</p>
+  <button type="button" class="btn-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示参考要点</button>
+  <p class="ans" style="display:none">原始总行数、去重行数、各列缺失率与处理策略、物理越界与统计异常隔离行数、最终可信行数以及问题行隔离清单（做到逐行平账、可复核）。</p>
+  <div class="selfgrade" data-q="g2">自评：
+    <label><input type="radio" name="g2" value="A" onchange="grade(this,'A')"> 完全掌握</label>
+    <label><input type="radio" name="g2" value="B" onchange="grade(this,'B')"> 基本掌握</label>
+    <label><input type="radio" name="g2" value="C" onchange="grade(this,'C')"> 需复习</label>
+  </div>
+</div>
+</section>
+<section class="panel">
+  <h2>④ 拓展提升（A 层进阶选做）</h2>
+  <p>在 <code>config/rules.yaml</code> 中新增缺失处理策略开关（支持在 <code>drop</code>、<code>median</code> 与 <code>interpolate</code> 三种策略间切换），对同一份 <code>data/p21_raw.csv</code> 分别运行并对比下游均温与方差的数值差异，撰写 200 字分析报告说明清洗策略如何影响后续建模结论。</p>
+</section>
+<section class="panel">
+  <h2>⑤ 六步法工作页（填写内容自动保存至本机）</h2>
+  <div class="wp-wrap"><table class="wp"><tbody><tr><td class="wp-name">① 信息单</td><td class="wp-q">本项目要解决什么工业现场问题？用到哪些核心知识？</td><td><textarea data-wp="p03-0" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p03-0',this)"></textarea></td></tr><tr><td class="wp-name">② 计划单</td><td class="wp-q">打算分几步实现？输入数据与验收指标是什么？</td><td><textarea data-wp="p03-1" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p03-1',this)"></textarea></td></tr><tr><td class="wp-name">③ 决策单</td><td class="wp-q">方案边界条件是否覆盖？风险如何兜底？</td><td><textarea data-wp="p03-2" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p03-2',this)"></textarea></td></tr><tr><td class="wp-name">④ 实施单</td><td class="wp-q">关键实现结果与实测证据（运行输出 / pytest 结果）？</td><td><textarea data-wp="p03-3" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p03-3',this)"></textarea></td></tr><tr><td class="wp-name">⑤ 检查单</td><td class="wp-q">对照避坑锦囊逐项自检结果？</td><td><textarea data-wp="p03-4" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p03-4',this)"></textarea></td></tr><tr><td class="wp-name">⑥ 评价单</td><td class="wp-q">自评档位（D/C/B/A）与理由；互评/教师建议。</td><td><textarea data-wp="p03-5" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p03-5',this)"></textarea></td></tr></tbody></table></div>
+</section>
+<p class="note">使用说明：本页为 v3 交互式学习资料 2.0，所有进度、自评与工作页记录均按 <code>上/下册独立命名空间</code> 保存在本机浏览器，零外部 CDN 依赖，可离线使用。对应工程化项目仓库：<code>p21_pandas_clean</code>。</p>
+<nav class="proj-nav" aria-label="项目导航">
+  <a class="nav-btn" href="项目02_项目二工程化开发规范与项目模板.html">← 上一项目：项目二 工程化开发规范与项目模板</a>
+  <a class="nav-btn nav-home" href="index.html">返回下册目录</a>
+  <a class="nav-btn nav-portal" href="../../智慧职教课程门户_原型.html">课程总门户</a>
+  <a class="nav-btn" href="项目04_项目四NumPy向量化与特征工厂.html">下一项目：项目四 NumPy 向量化与特征 →</a>
+</nav>
+<script>
+const __V__ = "xia";
+const __P__ = "p03";
+function prog(){
+  var b=document.querySelectorAll('#steps input[type="checkbox"]');
+  var n=0;
+  b.forEach(function(x){if(x.checked)n++;});
+  document.getElementById('prog').textContent='实施进度：'+n+' / '+b.length+(b.length>0&&n===b.length?'（已完成 ✓）':'');
+  localStorage.setItem(__V__+'-'+__P__+'-steps',JSON.stringify(Array.from(b).map(function(x){return x.checked;})));
+}
+function grade(el,g){
+  el.closest('.selfgrade').querySelectorAll('label').forEach(function(l){l.style.background='';});
+  el.parentElement.style.background='#D5E8D4';
+  localStorage.setItem(__V__+'-'+__P__+'-'+el.name,g);
+}
+function saveWP(k,ta){
+  localStorage.setItem(__V__+'-wp-'+k,ta.value);
+}
+(function restoreAll(){
+  var s=localStorage.getItem(__V__+'-'+__P__+'-steps');
+  if(s){
+    try{
+      var a=JSON.parse(s);
+      var b=document.querySelectorAll('#steps input[type="checkbox"]');
+      a.forEach(function(v,i){if(b[i])b[i].checked=!!v;});
+    }catch(e){}
+  }
+  prog();
+  document.querySelectorAll('.selfgrade input[type="radio"]').forEach(function(el){
+    var saved=localStorage.getItem(__V__+'-'+__P__+'-'+el.name);
+    if(saved && saved===el.value){
+      el.checked=true;
+      el.parentElement.style.background='#D5E8D4';
+    }
+  });
+  document.querySelectorAll('textarea[data-wp]').forEach(function(ta){
+    var k=ta.getAttribute('data-wp');
+    var v=localStorage.getItem(__V__+'-wp-'+k);
+    if(v!==null)ta.value=v;
+  });
+})();
+</script>
+
+<style id="gold-course-media-css">
+.gc-media-grid{display:grid;grid-template-columns:1.12fr 1fr;gap:14px;margin:0 0 18px}
+.gc-card{background:#fff;border:1px solid #CBD5E1;border-radius:12px;padding:14px 16px;box-shadow:0 4px 14px rgba(15,23,42,.05)}
+.gc-card h3{margin:0 0 10px;font-size:1.0em;color:#1B4F72;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:2px solid #EBF1F7;padding-bottom:6px}
+.gc-badge{font-size:.76em;background:#E0F2FE;color:#0369A1;padding:2px 8px;border-radius:999px;font-weight:700}
+.gc-video{width:100%;border-radius:8px;background:#0B1324;aspect-ratio:16/9;display:block;border:1px solid #1E293B}
+.gc-fig-wrap{position:relative;cursor:zoom-in;border-radius:8px;overflow:hidden;border:1px solid #DCE4EE;background:#F8FAFC}
+.gc-fig-wrap img{width:100%;height:auto;display:block;transition:transform .25s}
+.gc-fig-wrap:hover img{transform:scale(1.015)}
+.gc-fig-cap{font-size:.82em;color:#475569;margin:6px 0 0;display:flex;justify-content:space-between;align-items:center}
+.gc-lb{display:none;position:fixed;inset:0;background:rgba(9,15,28,.9);z-index:9999;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.gc-lb.open{display:flex}
+.gc-lb img{max-width:96vw;max-height:92vh;border-radius:10px;box-shadow:0 16px 48px rgba(0,0,0,.5);background:#fff}
+@media (max-width:760px){.gc-media-grid{grid-template-columns:1fr}}
+</style>
+<div id="gc-lb" class="gc-lb" onclick="this.classList.remove('open')"><img id="gc-lb-img" src="" alt="超清原图预览"></div>
+<script id="gc-lb-js">
+function gcZoom(src){var lb=document.getElementById('gc-lb'),im=document.getElementById('gc-lb-img');if(lb&&im){im.src=src;lb.classList.add('open');}}
+</script>
+
+</body>
+</html>

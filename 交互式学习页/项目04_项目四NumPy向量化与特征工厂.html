@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>项目四 NumPy 向量化与特征工厂 · 交互式学习资料 2.0</title>
+<style>
+:root{--p:#1B4F72;--p2:#2874A6;--a:#E67E22;--ink:#212121;--muted:#5D6D7E;--bg:#F4F7FA;--bd:#CBD5E1;--ok:#2E7D46}
+*{box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);max-width:980px;margin:0 auto;padding:16px 18px 48px;line-height:1.6}
+.breadcrumb{font-size:.86em;color:var(--muted);margin-bottom:10px}
+.breadcrumb a{color:var(--p2);text-decoration:none}
+.breadcrumb a:hover{text-decoration:underline}
+.proj-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin:12px 0 18px;padding:10px 12px;background:#fff;border:1px solid var(--bd);border-radius:10px}
+.nav-btn{display:inline-block;padding:6px 12px;border-radius:6px;background:#EBF1F7;color:var(--p);text-decoration:none;font-size:.88em;font-weight:600}
+.nav-btn:hover{background:var(--p);color:#fff}
+.nav-btn.nav-home{background:var(--p);color:#fff}
+.nav-btn.disabled{background:#F1F5F9;color:#94A3B8;pointer-events:none}
+header.hero{background:linear-gradient(135deg,#1B4F72,#2874A6);color:#fff;padding:20px 22px;border-radius:12px;margin-bottom:18px}
+header.hero h1{margin:0 0 8px;font-size:1.45em;line-height:1.35}
+header.hero .meta{margin:0;font-size:.88em;color:#D6EAF8}
+section.panel,.widget-box{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+h2{color:var(--p);font-size:1.12em;margin:0 0 12px;padding-bottom:6px;border-bottom:2px solid #EBF1F7}
+code{font-family:"Menlo","Consolas",monospace;font-size:.9em;background:#F4F6F8;color:#B03A2E;padding:1px 5px;border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{perspective:900px;position:relative;height:215px;cursor:pointer}
+.face{position:absolute;inset:0;backface-visibility:hidden;transition:transform .42s;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px 14px;overflow-y:auto;display:flex;flex-direction:column;justify-content:space-between}
+.front{transform:rotateY(0)}
+.back{transform:rotateY(180deg);background:#FFF8EE;border-color:#F5CBA7}
+.card.flip .front{transform:rotateY(180deg)}
+.card.flip .back{transform:rotateY(0)}
+.tag{display:inline-block;align-self:flex-start;background:var(--p);color:#fff;border-radius:5px;padding:2px 8px;font-size:.78em;font-weight:600}
+.tag-warn{background:#C0392B}
+.card-title{font-weight:700;color:var(--p);margin:6px 0 4px;font-size:.98em}
+.card-body{margin:4px 0;font-size:.9em}
+.scene{color:var(--muted);font-size:.83em;margin:4px 0}
+.hint{color:var(--a);font-size:.78em;text-align:right;margin:4px 0 0}
+ol.steps{padding-left:1.3em;margin:0}
+ol.steps li{margin:8px 0}
+ol.steps label{cursor:pointer;display:flex;gap:8px;align-items:flex-start}
+.prog{color:var(--ok);font-weight:700;margin:10px 0 0;font-size:.95em}
+.quiz{border:1px solid #E2E8F0;border-radius:8px;padding:12px 14px;margin-bottom:10px;background:#FAFBFD}
+.q-title{margin:0 0 8px}
+.ans{background:#EEF4FB;border-left:4px solid var(--p);padding:8px 12px;border-radius:4px;margin:8px 0}
+button{background:var(--p);color:#fff;border:0;border-radius:6px;padding:6px 14px;cursor:pointer;font-size:.88em}
+button:hover{background:var(--p2)}
+.selfgrade{margin-top:8px;font-size:.9em}
+.selfgrade label{margin-right:10px;padding:3px 8px;border-radius:5px;display:inline-block;cursor:pointer}
+.wp-wrap{overflow-x:auto}
+table.wp{width:100%;border-collapse:collapse;min-width:540px}
+table.wp td,table.wp th{border:1px solid var(--bd);padding:8px;vertical-align:top;font-size:.9em}
+.wp-name{white-space:nowrap;font-weight:700;background:#EBF1F7;color:var(--p)}
+.wp-q{color:var(--muted);width:32%}
+textarea{width:100%;min-height:48px;font-family:inherit;border:1px solid #CBD5E1;border-radius:6px;padding:6px;resize:vertical}
+.note{background:#FFF9EC;border:1px solid #E3D5A8;padding:10px 14px;border-radius:8px;font-size:.88em;color:#5D4E26}
+.w-desc{font-size:.92em;color:var(--muted);margin:0 0 10px}
+.w-controls input[type="range"]{width:100%;margin:8px 0}
+.w-btns{display:flex;flex-wrap:wrap;gap:6px}
+.w-btns button{background:#EBF1F7;color:var(--p);font-weight:600;padding:5px 10px}
+.w-btns button:hover{background:var(--p);color:#fff}
+.w-code{background:#F4F6F8;border-left:4px solid var(--p);padding:10px 12px;border-radius:6px;font-family:"Menlo","Consolas",monospace;font-size:.85em;overflow-x:auto;margin:8px 0 0}
+@media (max-width: 640px){
+  body{padding:10px 10px 36px}
+  header.hero h1{font-size:1.2em}
+  .proj-nav{flex-direction:column;align-items:stretch}
+  .nav-btn{text-align:center}
+  .grid{grid-template-columns:1fr}
+  .card{height:200px}
+}
+</style>
+</head>
+<body>
+<div class="breadcrumb">
+  <a href="../../智慧职教课程门户_原型.html">智慧职教课程总门户</a> &gt;
+  <a href="index.html">下册交互式学习资料目录</a> &gt;
+  <span>项目四 NumPy 向量化与特征工厂</span>
+</div>
+<nav class="proj-nav" aria-label="项目导航">
+  <a class="nav-btn" href="项目03_项目三数据清洗与可信数据.html">← 上一项目：项目三 数据清洗与可信数据</a>
+  <a class="nav-btn nav-home" href="index.html">返回下册目录</a>
+  <a class="nav-btn nav-portal" href="../../智慧职教课程门户_原型.html">课程总门户</a>
+  <a class="nav-btn" href="项目05_项目五产线KPI驾驶舱与生产日报.html">下一项目：项目五 产线 KPI 驾驶舱与生 →</a>
+</nav>
+<header class="hero">
+  <h1>项目四 NumPy 向量化与特征工厂</h1>
+  <p class="meta">套书：下册《Python 项目实战（工业数据分析与应用）》｜周次：W04｜工程化仓库：<code>p22_feature_factory</code>｜载体：重庆雅迪科技有限公司（教学改编场景）</p>
+</header>
+<!-- GC-MEDIA-START -->
+<div class="gc-media-grid">
+  <div class="gc-card">
+    <h3><span>本项目精讲微课（1080P 神经语音+字幕）</span><span class="gc-badge">离线即播</span></h3>
+    <video class="gc-video" controls preload="metadata" src="../04-微课视频/W04_原理动画_向量化加速赛跑_雅迪场景.mp4">您的浏览器不支持 HTML5 视频播放。</video>
+    <p class="gc-fig-cap"><span>微课文件：<code>W04_原理动画_向量化加速赛跑_雅迪场景.mp4</code></span><span>1080P · 广播级配音</span></p>
+  </div>
+  <div class="gc-card">
+    <h3><span>项目 04 核心原理与架构图（300 DPI 超清）</span><span class="gc-badge">点击全屏放大</span></h3>
+    <div class="gc-fig-wrap" onclick="gcZoom('../02-生成源与素材/figures/fig_l_04_1_numpy_simd.png')">
+      <img src="../02-生成源与素材/figures/fig_l_04_1_numpy_simd.png" alt="项目 04 核心原理与架构图（300 DPI 超清）" loading="lazy">
+    </div>
+    <p class="gc-fig-cap"><span>高清原图：<code>fig_l_04_1_numpy_simd.png</code></span><span>3450px · 300 DPI</span></p>
+  </div>
+</div>
+<!-- GC-MEDIA-END -->
+
+
+<section class="widget-box">
+  <h2>⚡ 工业交互实验室：NumPy 向量化加速对比仿真器</h2>
+  <p class="w-desc">选择焊装机器人高频振动传感器单批采样点数，直观对比纯 Python <code>for</code> 循环与 NumPy SIMD 向量化（RMS 均方根 + 峰值因子）的计算耗时与加速比：</p>
+  <div class="w-controls">
+    <div class="w-btns">
+      <button type="button" onclick="l04Draw(10000)">1 万点 (1s 采样)</button>
+      <button type="button" onclick="l04Draw(100000)">10 万点 (10s 采样)</button>
+      <button type="button" onclick="l04Draw(500000)">50 万点 (产线工位)</button>
+      <button type="button" onclick="l04Draw(1000000)">100 万点 (全车间批次)</button>
+    </div>
+  </div>
+  <svg id="l04-svg" viewBox="0 0 640 140" width="100%" style="max-width:640px;display:block;margin:10px auto">
+    <text x="16" y="34" font-size="12" font-weight="700" fill="#5D6D7E">Python for 循环</text>
+    <rect x="135" y="18" width="440" height="24" rx="5" fill="#F2F4F4"/>
+    <rect id="l04-py" x="135" y="18" width="400" height="24" rx="5" fill="#E67E22"/>
+    <text id="l04-py-t" x="582" y="35" font-size="12" font-weight="700" fill="#B9770E">185.0 ms</text>
+    <text x="16" y="82" font-size="12" font-weight="700" fill="#1B4F72">NumPy 向量化</text>
+    <rect x="135" y="66" width="440" height="24" rx="5" fill="#F2F4F4"/>
+    <rect id="l04-np" x="135" y="66" width="10" height="24" rx="5" fill="#1B4F72"/>
+    <text id="l04-np-t" x="582" y="83" font-size="12" font-weight="700" fill="#1B4F72">3.2 ms</text>
+    <text id="l04-ratio" x="320" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#2E7D46">当前规模：100,000 点 ｜ 向量化提速约 57.8×（满足产线毫秒级节拍）</text>
+  </svg>
+</section>
+<script>
+function l04Draw(n){
+  var bench={10000:[18.4,0.42],100000:[185.0,3.2],500000:[930.0,14.8],1000000:[1890.0,28.5]};
+  var pair=bench[n]||[185.0,3.2];
+  var py=pair[0],np=pair[1],ratio=(py/np).toFixed(1);
+  var pyW=430,npW=Math.max(8,430*(np/py));
+  document.getElementById('l04-py').setAttribute('width',pyW);
+  document.getElementById('l04-np').setAttribute('width',npW.toFixed(1));
+  document.getElementById('l04-py-t').textContent=py.toFixed(1)+' ms';
+  document.getElementById('l04-np-t').textContent=np.toFixed(2)+' ms';
+  document.getElementById('l04-ratio').textContent='当前规模：'+n.toLocaleString()+' 点 ｜ NumPy 向量化提速约 '+ratio+'×（满足工业边缘毫秒级诊断节拍）';
+}
+l04Draw(100000);
+</script>
+
+<section class="panel">
+  <h2>① 知识卡翻面自检（共 7 张 · 点击翻转）</h2>
+  <div class="grid">
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B01</div>
+    <p class="card-title">ndarray 同构连续数组</p>
+    <p class="card-body"><code>ndarray</code> 是同类型、连续内存排布的多维数值矩阵：<code>shape</code> 描述各轴维度，<code>dtype</code> 描述元素存储精度（如 <code>float64</code>）。</p>
+    <p class="scene">场景：承载 <code>(N_samples, N_points)</code> 工业振动波形矩阵或 <code>(N_samples, 30)</code> 特征矩阵的高速容器。</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：往 <code>ndarray</code> 中混塞字符串与浮点数——会导致整表退化为低速 <code>object</code> 数组；异构表先用 pandas 清洗后再取 <code>.to_numpy(dtype=float)</code>。</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B02</div>
+    <p class="card-title">向量化批量计算</p>
+    <p class="card-body">向量化将循环下沉至底层 C/SIMD 连续内存指令集执行，避免 Python 逐元素解释与对象装箱开销，通常提速 10–100 倍。</p>
+    <p class="scene">场景：满足工单“批量提取 1000–3000 样本特征耗时 &lt; 100 ms”的性能硬指标。</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：认为 <code>for</code> 循环只是略慢一点——面对上百万振动采样点时，循环与向量化是“分钟级 vs 毫秒级”的量级差距。</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B03</div>
+    <p class="card-title">广播（Broadcasting）对齐规则</p>
+    <p class="card-body">广播允许不同形状数组按“从最右侧维度向左对齐、维度相等或其中一方为 1 即可自动扩展”的规则执行逐元素运算，无需显式复制内存。</p>
+    <p class="scene">场景：用形状 <code>(3000, 30)</code> 的特征矩阵减去形状 <code>(30,)</code> 的列均值向量，一行代码完成全样本零拷贝居中。</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：对行减均值时忘记 <code>keepdims=True</code>——<code>(3000, 30) - (3000,)</code> 会触发 <code>ValueError: operands could not be broadcast together</code>。</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B04</div>
+    <p class="card-title">rfft 单边幅值谱</p>
+    <p class="card-body"><code>np.fft.rfft(x)</code> 对实值时序信号执行快速傅里叶变换，仅输出非负频率半谱；幅值需取 <code>np.abs()</code> 并乘以 <code>2.0 / n</code> 进行单边能量补偿（直流分量与奈奎斯特频率除外）。</p>
+    <p class="scene">场景：将焊装机器人振动波形由时域转换至频域，精准提取故障特征频率分量。</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：直接拿 <code>rfft</code> 复数结果绘图或忘记 <code>× 2 / n</code>——未取模会丢失幅值意义，漏乘能量补偿会使正弦波幅值缩小一半。</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B05</div>
+    <p class="card-title">超额峭度与皮尔逊峭度（正态基准辨析）</p>
+    <p class="card-body">峭度衡量波形尖峰冲击程度，偏度衡量分布左右歪斜程度。<strong><code>scipy.stats.kurtosis(x)</code> 默认 <code>fisher=True</code> 计算 Fisher 超额峭度，正态分布基准为 <code>0</code></strong>；仅当显式传入 <code>fisher=False</code> 计算 Pearson 峭度时，正态分布基准才为 <code>3</code>。</p>
+    <p class="scene">场景：无需故障标注的无监督轴承点蚀与齿轮冲击健康监测指标（早期点蚀表现为超额峭度显著 &gt; 0）。</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：直接调用默认 <code>kurtosis(x)</code> 却照搬教材公式误判“正态分布基准是 3”——会导致轴承冲击报警阈值系统性偏移 3 个单位，漏报早期故障！务必在特征字典中写明 <code>fisher=True</code>（基准 0）或 <code>fisher=False</code>（基准 3）。</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B06</div>
+    <p class="card-title">主频提取与谐波识别</p>
+    <p class="card-body">频率分辨率 $\Delta f = f_s / N$，单边幅值谱（去除 0 Hz 直流分量后）最高峰所在下标乘以 $\Delta f$ 即为主频 $f_{\text{dom}}$。</p>
+    <p class="scene">场景：不同机械故障（不对中、松动、轴承磨损）对应不同特征主频与倍频指纹。</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：把 0 Hz 直流偏置当作主频，或只看最高峰忽略二倍频/三倍频谐波——转轴松动往往表现为高次谐波能量抬升。</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B07</div>
+    <p class="card-title">特征标准化防数据泄漏</p>
+    <p class="card-body">标准化参数（均值 $\mu$、标准差 $\sigma$）只能从训练集 <code>fit</code> 计算，再将同一组参数 <code>transform</code> 应用于测试集与线上推理数据。</p>
+    <p class="scene">场景：特征矩阵落盘前保存 <code>scaler.json</code> 参数文件，防止测试集统计信息提前泄漏给模型。</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：先对全量数据做标准化再切分训练/测试集——相当于让考生提前偷看考场分布，造成离线虚高、上线骤降。</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div></div>
+</section>
+<section class="panel">
+  <h2>② 任务实施核对清单（勾选自动保存进度）</h2>
+  <ol class="steps" id="steps"><li><label><input type="checkbox" onchange="prog()"> <span><strong>步骤 1（构建向量化时域 + 频域特征提取器）</strong>：在 <code>p22_feature_factory</code> 目录下，用纯 NumPy 矩阵运算实现均值、标准差、均方根（RMS）、峰值因子（Crest Factor）、Fisher 超额峭度以及 <code>rfft</code> 单边幅值谱主频提取：</span></label></li>
+<li><label><input type="checkbox" onchange="prog()"> <span><strong>步骤 2（运行配套工程仓库并核查向量化测试门禁）</strong>：</span></label></li></ol>
+  <p class="prog" id="prog">实施进度：0 / 2</p>
+</section>
+<section class="panel">
+  <h2>③ 项目自测（先独立作答，再展开要点并自评）</h2>
+  
+<div class="quiz">
+  <p class="q-title"><strong>Q1.</strong> 为什么 NumPy 向量化比 Python <code>for</code> 循环快数十至上百倍？</p>
+  <button type="button" class="btn-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示参考要点</button>
+  <p class="ans" style="display:none">向量化将循环下沉到预编译 C 代码并利用 CPU 的 SIMD 向量指令批量处理连续内存数组，消除了 Python 逐次迭代的解释器调度与动态类型装箱开销。</p>
+  <div class="selfgrade" data-q="g0">自评：
+    <label><input type="radio" name="g0" value="A" onchange="grade(this,'A')"> 完全掌握</label>
+    <label><input type="radio" name="g0" value="B" onchange="grade(this,'B')"> 基本掌握</label>
+    <label><input type="radio" name="g0" value="C" onchange="grade(this,'C')"> 需复习</label>
+  </div>
+</div>
+
+<div class="quiz">
+  <p class="q-title"><strong>Q2.</strong> 特征提取前固定 <code>rng = np.random.default_rng(42)</code> 的工程作用是什么？</p>
+  <button type="button" class="btn-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示参考要点</button>
+  <p class="ans" style="display:none">固定随机种子使仿真采样、数据切分与实验基准完全可复现，保证不同批次与不同同学的运行结果可逐字节比对。</p>
+  <div class="selfgrade" data-q="g1">自评：
+    <label><input type="radio" name="g1" value="A" onchange="grade(this,'A')"> 完全掌握</label>
+    <label><input type="radio" name="g1" value="B" onchange="grade(this,'B')"> 基本掌握</label>
+    <label><input type="radio" name="g1" value="C" onchange="grade(this,'C')"> 需复习</label>
+  </div>
+</div>
+
+<div class="quiz">
+  <p class="q-title"><strong>Q3.</strong> 从一段振动信号提取均值、标准差（<code>std</code>）、峰值、超额峭度等特征时，为什么列名必须采用“信号名 + 统计量”规范前缀（如 <code>vib_rms</code>、<code>vib_kurt_excess</code>）？</p>
+  <button type="button" class="btn-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示参考要点</button>
+  <p class="ans" style="display:none">多传感器多维特征矩阵中，规范前缀让每列物理来源与计算口径一目了然，杜绝 <code>col_3</code> 式黑箱，显著降低下游建模与排障成本。</p>
+  <div class="selfgrade" data-q="g2">自评：
+    <label><input type="radio" name="g2" value="A" onchange="grade(this,'A')"> 完全掌握</label>
+    <label><input type="radio" name="g2" value="B" onchange="grade(this,'B')"> 基本掌握</label>
+    <label><input type="radio" name="g2" value="C" onchange="grade(this,'C')"> 需复习</label>
+  </div>
+</div>
+</section>
+<section class="panel">
+  <h2>④ 拓展提升（A 层进阶选做）</h2>
+  <p>编写脚本对 10,000 条 256 点振动信号分别运行纯 Python 循环版与 NumPy 向量化版特征提取，使用 <code>timeit</code> 记录中位耗时与提速倍数，并结合 <code>p22_feature_factory</code> 的相关系数热力图剔除高度冗余特征（$|r| &gt; 0.95$），将定量结论写入项目实验报告。</p>
+</section>
+<section class="panel">
+  <h2>⑤ 六步法工作页（填写内容自动保存至本机）</h2>
+  <div class="wp-wrap"><table class="wp"><tbody><tr><td class="wp-name">① 信息单</td><td class="wp-q">本项目要解决什么工业现场问题？用到哪些核心知识？</td><td><textarea data-wp="p04-0" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p04-0',this)"></textarea></td></tr><tr><td class="wp-name">② 计划单</td><td class="wp-q">打算分几步实现？输入数据与验收指标是什么？</td><td><textarea data-wp="p04-1" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p04-1',this)"></textarea></td></tr><tr><td class="wp-name">③ 决策单</td><td class="wp-q">方案边界条件是否覆盖？风险如何兜底？</td><td><textarea data-wp="p04-2" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p04-2',this)"></textarea></td></tr><tr><td class="wp-name">④ 实施单</td><td class="wp-q">关键实现结果与实测证据（运行输出 / pytest 结果）？</td><td><textarea data-wp="p04-3" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p04-3',this)"></textarea></td></tr><tr><td class="wp-name">⑤ 检查单</td><td class="wp-q">对照避坑锦囊逐项自检结果？</td><td><textarea data-wp="p04-4" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p04-4',this)"></textarea></td></tr><tr><td class="wp-name">⑥ 评价单</td><td class="wp-q">自评档位（D/C/B/A）与理由；互评/教师建议。</td><td><textarea data-wp="p04-5" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p04-5',this)"></textarea></td></tr></tbody></table></div>
+</section>
+<p class="note">使用说明：本页为 v3 交互式学习资料 2.0，所有进度、自评与工作页记录均按 <code>上/下册独立命名空间</code> 保存在本机浏览器，零外部 CDN 依赖，可离线使用。对应工程化项目仓库：<code>p22_feature_factory</code>。</p>
+<nav class="proj-nav" aria-label="项目导航">
+  <a class="nav-btn" href="项目03_项目三数据清洗与可信数据.html">← 上一项目：项目三 数据清洗与可信数据</a>
+  <a class="nav-btn nav-home" href="index.html">返回下册目录</a>
+  <a class="nav-btn nav-portal" href="../../智慧职教课程门户_原型.html">课程总门户</a>
+  <a class="nav-btn" href="项目05_项目五产线KPI驾驶舱与生产日报.html">下一项目：项目五 产线 KPI 驾驶舱与生 →</a>
+</nav>
+<script>
+const __V__ = "xia";
+const __P__ = "p04";
+function prog(){
+  var b=document.querySelectorAll('#steps input[type="checkbox"]');
+  var n=0;
+  b.forEach(function(x){if(x.checked)n++;});
+  document.getElementById('prog').textContent='实施进度：'+n+' / '+b.length+(b.length>0&&n===b.length?'（已完成 ✓）':'');
+  localStorage.setItem(__V__+'-'+__P__+'-steps',JSON.stringify(Array.from(b).map(function(x){return x.checked;})));
+}
+function grade(el,g){
+  el.closest('.selfgrade').querySelectorAll('label').forEach(function(l){l.style.background='';});
+  el.parentElement.style.background='#D5E8D4';
+  localStorage.setItem(__V__+'-'+__P__+'-'+el.name,g);
+}
+function saveWP(k,ta){
+  localStorage.setItem(__V__+'-wp-'+k,ta.value);
+}
+(function restoreAll(){
+  var s=localStorage.getItem(__V__+'-'+__P__+'-steps');
+  if(s){
+    try{
+      var a=JSON.parse(s);
+      var b=document.querySelectorAll('#steps input[type="checkbox"]');
+      a.forEach(function(v,i){if(b[i])b[i].checked=!!v;});
+    }catch(e){}
+  }
+  prog();
+  document.querySelectorAll('.selfgrade input[type="radio"]').forEach(function(el){
+    var saved=localStorage.getItem(__V__+'-'+__P__+'-'+el.name);
+    if(saved && saved===el.value){
+      el.checked=true;
+      el.parentElement.style.background='#D5E8D4';
+    }
+  });
+  document.querySelectorAll('textarea[data-wp]').forEach(function(ta){
+    var k=ta.getAttribute('data-wp');
+    var v=localStorage.getItem(__V__+'-wp-'+k);
+    if(v!==null)ta.value=v;
+  });
+})();
+</script>
+
+<style id="gold-course-media-css">
+.gc-media-grid{display:grid;grid-template-columns:1.12fr 1fr;gap:14px;margin:0 0 18px}
+.gc-card{background:#fff;border:1px solid #CBD5E1;border-radius:12px;padding:14px 16px;box-shadow:0 4px 14px rgba(15,23,42,.05)}
+.gc-card h3{margin:0 0 10px;font-size:1.0em;color:#1B4F72;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:2px solid #EBF1F7;padding-bottom:6px}
+.gc-badge{font-size:.76em;background:#E0F2FE;color:#0369A1;padding:2px 8px;border-radius:999px;font-weight:700}
+.gc-video{width:100%;border-radius:8px;background:#0B1324;aspect-ratio:16/9;display:block;border:1px solid #1E293B}
+.gc-fig-wrap{position:relative;cursor:zoom-in;border-radius:8px;overflow:hidden;border:1px solid #DCE4EE;background:#F8FAFC}
+.gc-fig-wrap img{width:100%;height:auto;display:block;transition:transform .25s}
+.gc-fig-wrap:hover img{transform:scale(1.015)}
+.gc-fig-cap{font-size:.82em;color:#475569;margin:6px 0 0;display:flex;justify-content:space-between;align-items:center}
+.gc-lb{display:none;position:fixed;inset:0;background:rgba(9,15,28,.9);z-index:9999;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.gc-lb.open{display:flex}
+.gc-lb img{max-width:96vw;max-height:92vh;border-radius:10px;box-shadow:0 16px 48px rgba(0,0,0,.5);background:#fff}
+@media (max-width:760px){.gc-media-grid{grid-template-columns:1fr}}
+</style>
+<div id="gc-lb" class="gc-lb" onclick="this.classList.remove('open')"><img id="gc-lb-img" src="" alt="超清原图预览"></div>
+<script id="gc-lb-js">
+function gcZoom(src){var lb=document.getElementById('gc-lb'),im=document.getElementById('gc-lb-img');if(lb&&im){im.src=src;lb.classList.add('open');}}
+</script>
+
+</body>
+</html>

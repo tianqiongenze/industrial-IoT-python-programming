@@ -1,0 +1,8 @@
+# 特征工厂 —— 依赖清单
+# 用法：pip install -r requirements.txt
+# 离线/国内镜像：pip install -i https://pypi.tuna.tsinghua.edu.cn/simple -r requirements.txt
+numpy>=1.24
+scikit-learn>=1.3
+matplotlib>=3.7
+PyYAML>=6.0
+pytest>=7.0

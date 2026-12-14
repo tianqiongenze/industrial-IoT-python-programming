@@ -1,0 +1,6 @@
+# 标准工程模板生成（p12_proj_template）—— 依赖清单
+# 用法：pip install -r requirements.txt
+# 说明：核心模板生成仅依赖 Python 标准库；以下为配置解析与自动化测试依赖（对应 pyproject.toml）。
+
+PyYAML>=6.0
+pytest>=8.0

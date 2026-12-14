@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>项目六 多源数据采集中枢 · 交互式学习资料 2.0</title>
+<style>
+:root{--p:#1B4F72;--p2:#2874A6;--a:#E67E22;--ink:#212121;--muted:#5D6D7E;--bg:#F4F7FA;--bd:#CBD5E1;--ok:#2E7D46}
+*{box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);max-width:980px;margin:0 auto;padding:16px 18px 48px;line-height:1.6}
+.breadcrumb{font-size:.86em;color:var(--muted);margin-bottom:10px}
+.breadcrumb a{color:var(--p2);text-decoration:none}
+.breadcrumb a:hover{text-decoration:underline}
+.proj-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin:12px 0 18px;padding:10px 12px;background:#fff;border:1px solid var(--bd);border-radius:10px}
+.nav-btn{display:inline-block;padding:6px 12px;border-radius:6px;background:#EBF1F7;color:var(--p);text-decoration:none;font-size:.88em;font-weight:600}
+.nav-btn:hover{background:var(--p);color:#fff}
+.nav-btn.nav-home{background:var(--p);color:#fff}
+.nav-btn.disabled{background:#F1F5F9;color:#94A3B8;pointer-events:none}
+header.hero{background:linear-gradient(135deg,#1B4F72,#2874A6);color:#fff;padding:20px 22px;border-radius:12px;margin-bottom:18px}
+header.hero h1{margin:0 0 8px;font-size:1.45em;line-height:1.35}
+header.hero .meta{margin:0;font-size:.88em;color:#D6EAF8}
+section.panel,.widget-box{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+h2{color:var(--p);font-size:1.12em;margin:0 0 12px;padding-bottom:6px;border-bottom:2px solid #EBF1F7}
+code{font-family:"Menlo","Consolas",monospace;font-size:.9em;background:#F4F6F8;color:#B03A2E;padding:1px 5px;border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{perspective:900px;position:relative;height:215px;cursor:pointer}
+.face{position:absolute;inset:0;backface-visibility:hidden;transition:transform .42s;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px 14px;overflow-y:auto;display:flex;flex-direction:column;justify-content:space-between}
+.front{transform:rotateY(0)}
+.back{transform:rotateY(180deg);background:#FFF8EE;border-color:#F5CBA7}
+.card.flip .front{transform:rotateY(180deg)}
+.card.flip .back{transform:rotateY(0)}
+.tag{display:inline-block;align-self:flex-start;background:var(--p);color:#fff;border-radius:5px;padding:2px 8px;font-size:.78em;font-weight:600}
+.tag-warn{background:#C0392B}
+.card-title{font-weight:700;color:var(--p);margin:6px 0 4px;font-size:.98em}
+.card-body{margin:4px 0;font-size:.9em}
+.scene{color:var(--muted);font-size:.83em;margin:4px 0}
+.hint{color:var(--a);font-size:.78em;text-align:right;margin:4px 0 0}
+ol.steps{padding-left:1.3em;margin:0}
+ol.steps li{margin:8px 0}
+ol.steps label{cursor:pointer;display:flex;gap:8px;align-items:flex-start}
+.prog{color:var(--ok);font-weight:700;margin:10px 0 0;font-size:.95em}
+.quiz{border:1px solid #E2E8F0;border-radius:8px;padding:12px 14px;margin-bottom:10px;background:#FAFBFD}
+.q-title{margin:0 0 8px}
+.ans{background:#EEF4FB;border-left:4px solid var(--p);padding:8px 12px;border-radius:4px;margin:8px 0}
+button{background:var(--p);color:#fff;border:0;border-radius:6px;padding:6px 14px;cursor:pointer;font-size:.88em}
+button:hover{background:var(--p2)}
+.selfgrade{margin-top:8px;font-size:.9em}
+.selfgrade label{margin-right:10px;padding:3px 8px;border-radius:5px;display:inline-block;cursor:pointer}
+.wp-wrap{overflow-x:auto}
+table.wp{width:100%;border-collapse:collapse;min-width:540px}
+table.wp td,table.wp th{border:1px solid var(--bd);padding:8px;vertical-align:top;font-size:.9em}
+.wp-name{white-space:nowrap;font-weight:700;background:#EBF1F7;color:var(--p)}
+.wp-q{color:var(--muted);width:32%}
+textarea{width:100%;min-height:48px;font-family:inherit;border:1px solid #CBD5E1;border-radius:6px;padding:6px;resize:vertical}
+.note{background:#FFF9EC;border:1px solid #E3D5A8;padding:10px 14px;border-radius:8px;font-size:.88em;color:#5D4E26}
+.w-desc{font-size:.92em;color:var(--muted);margin:0 0 10px}
+.w-controls input[type="range"]{width:100%;margin:8px 0}
+.w-btns{display:flex;flex-wrap:wrap;gap:6px}
+.w-btns button{background:#EBF1F7;color:var(--p);font-weight:600;padding:5px 10px}
+.w-btns button:hover{background:var(--p);color:#fff}
+.w-code{background:#F4F6F8;border-left:4px solid var(--p);padding:10px 12px;border-radius:6px;font-family:"Menlo","Consolas",monospace;font-size:.85em;overflow-x:auto;margin:8px 0 0}
+@media (max-width: 640px){
+  body{padding:10px 10px 36px}
+  header.hero h1{font-size:1.2em}
+  .proj-nav{flex-direction:column;align-items:stretch}
+  .nav-btn{text-align:center}
+  .grid{grid-template-columns:1fr}
+  .card{height:200px}
+}
+</style>
+</head>
+<body>
+<div class="breadcrumb">
+  <a href="../../智慧职教课程门户_原型.html">智慧职教课程总门户</a> &gt;
+  <a href="index.html">下册交互式学习资料目录</a> &gt;
+  <span>项目六 多源数据采集中枢</span>
+</div>
+<nav class="proj-nav" aria-label="项目导航">
+  <a class="nav-btn" href="项目05_项目五产线KPI驾驶舱与生产日报.html">← 上一项目：项目五 产线 KPI 驾驶舱与生</a>
+  <a class="nav-btn nav-home" href="index.html">返回下册目录</a>
+  <a class="nav-btn nav-portal" href="../../智慧职教课程门户_原型.html">课程总门户</a>
+  <a class="nav-btn" href="项目07_项目七数据入库数据库与ORM.html">下一项目：项目七 数据入库：数据库与 OR →</a>
+</nav>
+<header class="hero">
+  <h1>项目六 多源数据采集中枢</h1>
+  <p class="meta">套书：下册《Python 项目实战（工业数据分析与应用）》｜周次：W06｜工程化仓库：<code>p41_collector_hub</code>｜载体：重庆雅迪科技有限公司（教学改编场景）</p>
+</header>
+<!-- GC-MEDIA-START -->
+<div class="gc-media-grid">
+  <div class="gc-card">
+    <h3><span>本项目精讲微课（1080P 神经语音+字幕）</span><span class="gc-badge">离线即播</span></h3>
+    <video class="gc-video" controls preload="metadata" src="../04-微课视频/W06_知识卡片_多源数据采集.mp4">您的浏览器不支持 HTML5 视频播放。</video>
+    <p class="gc-fig-cap"><span>微课文件：<code>W06_知识卡片_多源数据采集.mp4</code></span><span>1080P · 广播级配音</span></p>
+  </div>
+  <div class="gc-card">
+    <h3><span>项目 06 核心原理与架构图（300 DPI 超清）</span><span class="gc-badge">点击全屏放大</span></h3>
+    <div class="gc-fig-wrap" onclick="gcZoom('../02-生成源与素材/figures/fig_l_06_1_multisource_seq.png')">
+      <img src="../02-生成源与素材/figures/fig_l_06_1_multisource_seq.png" alt="项目 06 核心原理与架构图（300 DPI 超清）" loading="lazy">
+    </div>
+    <p class="gc-fig-cap"><span>高清原图：<code>fig_l_06_1_multisource_seq.png</code></span><span>3450px · 300 DPI</span></p>
+  </div>
+</div>
+<!-- GC-MEDIA-END -->
+
+
+<section class="panel">
+  <h2>① 知识卡翻面自检（共 6 张 · 点击翻转）</h2>
+  <div class="grid">
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B01</div>
+    <p class="card-title">同步采集核与线程并发解耦</p>
+    <p class="card-body"><code>p41_collector_hub</code> 实训核通过可注入 <code>transport</code> 同步确定性测试多源采集与重连逻辑；生产部署时则通过 <code>threading.Thread</code> 将 IO 密集型采集线程与入库线程解耦，互不阻塞。</p>
+    <p class="scene">场景：单元测试用同步 <code>transport</code> 保证 100% 可复现；产线实时轮询 3 台以上 PLC 时采用多线程并行采集。</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：以为多线程能加速一切任务——受 GIL 限制，Python 多线程只适合网络/串口等 IO 密集型采集，CPU 密集型特征计算应交给 NumPy 向量化或多进程。</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B02</div>
+    <p class="card-title">Queue 线程安全缓冲传送带</p>
+    <p class="card-body"><code>queue.Queue(maxsize=N)</code> 内置互斥锁与条件变量，充当采集线程与入库线程之间的有界缓冲队列，防止内存无限膨胀。</p>
+    <p class="scene">场景：下游数据库短暂抖动时，队列暂存采集读数并配合 <code>put(timeout=1)</code> 防止采集主循环永久卡死。</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：用普通全局 <code>list</code> 在多线程间 <code>append/pop</code> 传数据——裸列表缺乏原子性保护，高并发下易丢数据或读出脏状态。</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B03</div>
+    <p class="card-title">get/put 超时防死等与优雅退出</p>
+    <p class="card-body">队列读写必须带 <code>timeout</code> 参数并捕获 <code>queue.Empty</code> / <code>queue.Full</code>，配合 <code>threading.Event</code> 退出信号确保 <code>Ctrl+C</code> 时线程干净收尾。</p>
+    <p class="scene">场景：产线停机维护或采集断流时，消费者线程每 3 秒醒来检查一次停止标志而非永久挂起。</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：调用无参 <code>q.get()</code> 死等，或把“必须刷盘的入库线程”设为 <code>daemon=True</code> 导致主进程退出时丢失未提交事务。</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B04</div>
+    <p class="card-title">指数退避重试（Exponential Backoff）</p>
+    <p class="card-body">链路瞬断时按 $\text{delay} = \min(\text{base} \times 2^{\text{attempt}}, \text{cap})$ 逐次翻倍拉长重试间隔（如 1 s → 2 s → 4 s，封顶 8 s），达到 <code>retry_limit</code> 后计入 <code>drop</code> 并跳过，绝不拖垮其他设备。</p>
+    <p class="scene">场景：<code>p41_collector_hub</code> 核心函数 <code>read_retry()</code> 应对 2 号 PLC 随机掉线自动恢复。</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：失败后用 <code>while True</code> 零延迟死循环疯狂重连——会形成重试风暴（自发 DDoS），直接打瘫本就脆弱的工业交换机。</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B05</div>
+    <p class="card-title">MQTT 主题层级设计与 QoS 0/1/2</p>
+    <p class="card-body">MQTT 采用发布/订阅模式，主题按工厂层级设计（如 <code>yadea/yongchuan/{workshop}/{device}/telemetry</code>）；服务质量分三级：<strong>QoS 0</strong>（最多一次，高频遥测）、<strong>QoS 1</strong>（至少一次，关键告警，需幂等去重）、<strong>QoS 2</strong>（恰好一次，批次/计费指令，开销最高）。</p>
+    <p class="scene">场景：边缘网关将采集到的 PLC 读数轻量异步上报至厂区工业互联网平台。</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：所有测点无脑全部设 QoS 2——四次握手开销巨大，高频振动遥测应选 QoS 0，关键停机告警选 QoS 1 并靠数据库唯一键幂等防重。</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B06</div>
+    <p class="card-title">采集对账恒等式与 OT/IT 安全基线</p>
+    <p class="card-body">采集完整性必须满足严格对账恒等式 <code>planned == ok + drop</code>（扩展入库后满足 <code>total_src == total_db + total_err + total_drop</code>）；同时须牢记 <strong>Modbus TCP 原生无认证、无加密</strong>，生产采集必须部署在 <strong>OT/IT 防火墙/单向网闸隔离区</strong> 且严格执行<strong>只读原则</strong>（仅允许读功能码 03/04，严禁写功能码 05/06/15/16）。</p>
+    <p class="scene">场景：工业采集系统上线前的完整性验收审计与等保/工控信息安全评审。</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：只报“今天采了 10 万条”却不对账，或在未隔离的办公网直接暴露 PLC 502 端口——既查不清丢数去向，又埋下严重工控安全隐患。</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div></div>
+</section>
+<section class="panel">
+  <h2>② 任务实施核对清单（勾选自动保存进度）</h2>
+  <ol class="steps" id="steps"><li><label><input type="checkbox" onchange="prog()"> <span><strong>步骤 1（实现 <code>p41_collector_hub</code> 同步多源采集核：指数退避 + 倍率还原 + 对账）</strong>：对照 <code>p41_collector_hub/src/collector_hub/core.py</code>，实现可注入 <code>transport</code> 的确定性采集、断线重连与单位还原：</span></label></li>
+<li><label><input type="checkbox" onchange="prog()"> <span><strong>步骤 2（运行配套工程仓库全量多源采集与测试验收）</strong>：</span></label></li></ol>
+  <p class="prog" id="prog">实施进度：0 / 2</p>
+</section>
+<section class="panel">
+  <h2>③ 项目自测（先独立作答，再展开要点并自评）</h2>
+  
+<div class="quiz">
+  <p class="q-title"><strong>Q1.</strong> Modbus 寄存器地址存在“从 0 起”与“从 40001 起”两种写法，工程中如何统一处理？</p>
+  <button type="button" class="btn-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示参考要点</button>
+  <p class="ans" style="display:none">以所连 PLC 厂商手册为准，将地址偏移（<code>offset</code>）与缩放倍率（<code>scale</code>）一起外置在点位配置表中，换设备只改配置不改代码。</p>
+  <div class="selfgrade" data-q="g0">自评：
+    <label><input type="radio" name="g0" value="A" onchange="grade(this,'A')"> 完全掌握</label>
+    <label><input type="radio" name="g0" value="B" onchange="grade(this,'B')"> 基本掌握</label>
+    <label><input type="radio" name="g0" value="C" onchange="grade(this,'C')"> 需复习</label>
+  </div>
+</div>
+
+<div class="quiz">
+  <p class="q-title"><strong>Q2.</strong> 采集循环中“超时 + 指数退避重试 + 跳过”三要素为什么缺一不可？</p>
+  <button type="button" class="btn-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示参考要点</button>
+  <p class="ans" style="display:none">超时防永久卡死以保采集节拍；指数退避重试抗链路瞬时抖动且防重试风暴；达上限后跳过并计入 <code>drop</code>，保证单台设备故障绝不拖垮整个中枢。</p>
+  <div class="selfgrade" data-q="g1">自评：
+    <label><input type="radio" name="g1" value="A" onchange="grade(this,'A')"> 完全掌握</label>
+    <label><input type="radio" name="g1" value="B" onchange="grade(this,'B')"> 基本掌握</label>
+    <label><input type="radio" name="g1" value="C" onchange="grade(this,'C')"> 需复习</label>
+  </div>
+</div>
+
+<div class="quiz">
+  <p class="q-title"><strong>Q3.</strong> 为什么生产现场严禁把 Modbus TCP 端口直接暴露到办公网，且 MQTT 告警为何常用 QoS 1？</p>
+  <button type="button" class="btn-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示参考要点</button>
+  <p class="ans" style="display:none">Modbus TCP 原生无认证无加密，暴露到 IT 网存在被恶意改写寄存器停机风险，必须经工业防火墙隔离并只读采集；MQTT QoS 1 保证告警“至少送达一次”，再配合平台端唯一键防重即可兼顾可靠性与性能。</p>
+  <div class="selfgrade" data-q="g2">自评：
+    <label><input type="radio" name="g2" value="A" onchange="grade(this,'A')"> 完全掌握</label>
+    <label><input type="radio" name="g2" value="B" onchange="grade(this,'B')"> 基本掌握</label>
+    <label><input type="radio" name="g2" value="C" onchange="grade(this,'C')"> 需复习</label>
+  </div>
+</div>
+</section>
+<section class="panel">
+  <h2>④ 拓展提升（A 层进阶选做）</h2>
+  <p>为采集中枢增加“点位健康分”模块：统计每个测点最近 100 次采集的成功率与平均退避耗时，按健康分从低到高排序输出运维预警清单；并给出一个面向 <code>paho-mqtt</code> 的离线本地 SQLite 缓存重传设计草图。</p>
+</section>
+<section class="panel">
+  <h2>⑤ 六步法工作页（填写内容自动保存至本机）</h2>
+  <div class="wp-wrap"><table class="wp"><tbody><tr><td class="wp-name">① 信息单</td><td class="wp-q">本项目要解决什么工业现场问题？用到哪些核心知识？</td><td><textarea data-wp="p06-0" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p06-0',this)"></textarea></td></tr><tr><td class="wp-name">② 计划单</td><td class="wp-q">打算分几步实现？输入数据与验收指标是什么？</td><td><textarea data-wp="p06-1" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p06-1',this)"></textarea></td></tr><tr><td class="wp-name">③ 决策单</td><td class="wp-q">方案边界条件是否覆盖？风险如何兜底？</td><td><textarea data-wp="p06-2" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p06-2',this)"></textarea></td></tr><tr><td class="wp-name">④ 实施单</td><td class="wp-q">关键实现结果与实测证据（运行输出 / pytest 结果）？</td><td><textarea data-wp="p06-3" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p06-3',this)"></textarea></td></tr><tr><td class="wp-name">⑤ 检查单</td><td class="wp-q">对照避坑锦囊逐项自检结果？</td><td><textarea data-wp="p06-4" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p06-4',this)"></textarea></td></tr><tr><td class="wp-name">⑥ 评价单</td><td class="wp-q">自评档位（D/C/B/A）与理由；互评/教师建议。</td><td><textarea data-wp="p06-5" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p06-5',this)"></textarea></td></tr></tbody></table></div>
+</section>
+<p class="note">使用说明：本页为 v3 交互式学习资料 2.0，所有进度、自评与工作页记录均按 <code>上/下册独立命名空间</code> 保存在本机浏览器，零外部 CDN 依赖，可离线使用。对应工程化项目仓库：<code>p41_collector_hub</code>。</p>
+<nav class="proj-nav" aria-label="项目导航">
+  <a class="nav-btn" href="项目05_项目五产线KPI驾驶舱与生产日报.html">← 上一项目：项目五 产线 KPI 驾驶舱与生</a>
+  <a class="nav-btn nav-home" href="index.html">返回下册目录</a>
+  <a class="nav-btn nav-portal" href="../../智慧职教课程门户_原型.html">课程总门户</a>
+  <a class="nav-btn" href="项目07_项目七数据入库数据库与ORM.html">下一项目：项目七 数据入库：数据库与 OR →</a>
+</nav>
+<script>
+const __V__ = "xia";
+const __P__ = "p06";
+function prog(){
+  var b=document.querySelectorAll('#steps input[type="checkbox"]');
+  var n=0;
+  b.forEach(function(x){if(x.checked)n++;});
+  document.getElementById('prog').textContent='实施进度：'+n+' / '+b.length+(b.length>0&&n===b.length?'（已完成 ✓）':'');
+  localStorage.setItem(__V__+'-'+__P__+'-steps',JSON.stringify(Array.from(b).map(function(x){return x.checked;})));
+}
+function grade(el,g){
+  el.closest('.selfgrade').querySelectorAll('label').forEach(function(l){l.style.background='';});
+  el.parentElement.style.background='#D5E8D4';
+  localStorage.setItem(__V__+'-'+__P__+'-'+el.name,g);
+}
+function saveWP(k,ta){
+  localStorage.setItem(__V__+'-wp-'+k,ta.value);
+}
+(function restoreAll(){
+  var s=localStorage.getItem(__V__+'-'+__P__+'-steps');
+  if(s){
+    try{
+      var a=JSON.parse(s);
+      var b=document.querySelectorAll('#steps input[type="checkbox"]');
+      a.forEach(function(v,i){if(b[i])b[i].checked=!!v;});
+    }catch(e){}
+  }
+  prog();
+  document.querySelectorAll('.selfgrade input[type="radio"]').forEach(function(el){
+    var saved=localStorage.getItem(__V__+'-'+__P__+'-'+el.name);
+    if(saved && saved===el.value){
+      el.checked=true;
+      el.parentElement.style.background='#D5E8D4';
+    }
+  });
+  document.querySelectorAll('textarea[data-wp]').forEach(function(ta){
+    var k=ta.getAttribute('data-wp');
+    var v=localStorage.getItem(__V__+'-wp-'+k);
+    if(v!==null)ta.value=v;
+  });
+})();
+</script>
+
+<style id="gold-course-media-css">
+.gc-media-grid{display:grid;grid-template-columns:1.12fr 1fr;gap:14px;margin:0 0 18px}
+.gc-card{background:#fff;border:1px solid #CBD5E1;border-radius:12px;padding:14px 16px;box-shadow:0 4px 14px rgba(15,23,42,.05)}
+.gc-card h3{margin:0 0 10px;font-size:1.0em;color:#1B4F72;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:2px solid #EBF1F7;padding-bottom:6px}
+.gc-badge{font-size:.76em;background:#E0F2FE;color:#0369A1;padding:2px 8px;border-radius:999px;font-weight:700}
+.gc-video{width:100%;border-radius:8px;background:#0B1324;aspect-ratio:16/9;display:block;border:1px solid #1E293B}
+.gc-fig-wrap{position:relative;cursor:zoom-in;border-radius:8px;overflow:hidden;border:1px solid #DCE4EE;background:#F8FAFC}
+.gc-fig-wrap img{width:100%;height:auto;display:block;transition:transform .25s}
+.gc-fig-wrap:hover img{transform:scale(1.015)}
+.gc-fig-cap{font-size:.82em;color:#475569;margin:6px 0 0;display:flex;justify-content:space-between;align-items:center}
+.gc-lb{display:none;position:fixed;inset:0;background:rgba(9,15,28,.9);z-index:9999;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.gc-lb.open{display:flex}
+.gc-lb img{max-width:96vw;max-height:92vh;border-radius:10px;box-shadow:0 16px 48px rgba(0,0,0,.5);background:#fff}
+@media (max-width:760px){.gc-media-grid{grid-template-columns:1fr}}
+</style>
+<div id="gc-lb" class="gc-lb" onclick="this.classList.remove('open')"><img id="gc-lb-img" src="" alt="超清原图预览"></div>
+<script id="gc-lb-js">
+function gcZoom(src){var lb=document.getElementById('gc-lb'),im=document.getElementById('gc-lb-img');if(lb&&im){im.src=src;lb.classList.add('open');}}
+</script>
+
+</body>
+</html>

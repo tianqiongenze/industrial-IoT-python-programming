@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>项目二 工程化开发规范与项目模板 · 交互式学习资料 2.0</title>
+<style>
+:root{--p:#1B4F72;--p2:#2874A6;--a:#E67E22;--ink:#212121;--muted:#5D6D7E;--bg:#F4F7FA;--bd:#CBD5E1;--ok:#2E7D46}
+*{box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);max-width:980px;margin:0 auto;padding:16px 18px 48px;line-height:1.6}
+.breadcrumb{font-size:.86em;color:var(--muted);margin-bottom:10px}
+.breadcrumb a{color:var(--p2);text-decoration:none}
+.breadcrumb a:hover{text-decoration:underline}
+.proj-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin:12px 0 18px;padding:10px 12px;background:#fff;border:1px solid var(--bd);border-radius:10px}
+.nav-btn{display:inline-block;padding:6px 12px;border-radius:6px;background:#EBF1F7;color:var(--p);text-decoration:none;font-size:.88em;font-weight:600}
+.nav-btn:hover{background:var(--p);color:#fff}
+.nav-btn.nav-home{background:var(--p);color:#fff}
+.nav-btn.disabled{background:#F1F5F9;color:#94A3B8;pointer-events:none}
+header.hero{background:linear-gradient(135deg,#1B4F72,#2874A6);color:#fff;padding:20px 22px;border-radius:12px;margin-bottom:18px}
+header.hero h1{margin:0 0 8px;font-size:1.45em;line-height:1.35}
+header.hero .meta{margin:0;font-size:.88em;color:#D6EAF8}
+section.panel,.widget-box{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+h2{color:var(--p);font-size:1.12em;margin:0 0 12px;padding-bottom:6px;border-bottom:2px solid #EBF1F7}
+code{font-family:"Menlo","Consolas",monospace;font-size:.9em;background:#F4F6F8;color:#B03A2E;padding:1px 5px;border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{perspective:900px;position:relative;height:215px;cursor:pointer}
+.face{position:absolute;inset:0;backface-visibility:hidden;transition:transform .42s;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px 14px;overflow-y:auto;display:flex;flex-direction:column;justify-content:space-between}
+.front{transform:rotateY(0)}
+.back{transform:rotateY(180deg);background:#FFF8EE;border-color:#F5CBA7}
+.card.flip .front{transform:rotateY(180deg)}
+.card.flip .back{transform:rotateY(0)}
+.tag{display:inline-block;align-self:flex-start;background:var(--p);color:#fff;border-radius:5px;padding:2px 8px;font-size:.78em;font-weight:600}
+.tag-warn{background:#C0392B}
+.card-title{font-weight:700;color:var(--p);margin:6px 0 4px;font-size:.98em}
+.card-body{margin:4px 0;font-size:.9em}
+.scene{color:var(--muted);font-size:.83em;margin:4px 0}
+.hint{color:var(--a);font-size:.78em;text-align:right;margin:4px 0 0}
+ol.steps{padding-left:1.3em;margin:0}
+ol.steps li{margin:8px 0}
+ol.steps label{cursor:pointer;display:flex;gap:8px;align-items:flex-start}
+.prog{color:var(--ok);font-weight:700;margin:10px 0 0;font-size:.95em}
+.quiz{border:1px solid #E2E8F0;border-radius:8px;padding:12px 14px;margin-bottom:10px;background:#FAFBFD}
+.q-title{margin:0 0 8px}
+.ans{background:#EEF4FB;border-left:4px solid var(--p);padding:8px 12px;border-radius:4px;margin:8px 0}
+button{background:var(--p);color:#fff;border:0;border-radius:6px;padding:6px 14px;cursor:pointer;font-size:.88em}
+button:hover{background:var(--p2)}
+.selfgrade{margin-top:8px;font-size:.9em}
+.selfgrade label{margin-right:10px;padding:3px 8px;border-radius:5px;display:inline-block;cursor:pointer}
+.wp-wrap{overflow-x:auto}
+table.wp{width:100%;border-collapse:collapse;min-width:540px}
+table.wp td,table.wp th{border:1px solid var(--bd);padding:8px;vertical-align:top;font-size:.9em}
+.wp-name{white-space:nowrap;font-weight:700;background:#EBF1F7;color:var(--p)}
+.wp-q{color:var(--muted);width:32%}
+textarea{width:100%;min-height:48px;font-family:inherit;border:1px solid #CBD5E1;border-radius:6px;padding:6px;resize:vertical}
+.note{background:#FFF9EC;border:1px solid #E3D5A8;padding:10px 14px;border-radius:8px;font-size:.88em;color:#5D4E26}
+.w-desc{font-size:.92em;color:var(--muted);margin:0 0 10px}
+.w-controls input[type="range"]{width:100%;margin:8px 0}
+.w-btns{display:flex;flex-wrap:wrap;gap:6px}
+.w-btns button{background:#EBF1F7;color:var(--p);font-weight:600;padding:5px 10px}
+.w-btns button:hover{background:var(--p);color:#fff}
+.w-code{background:#F4F6F8;border-left:4px solid var(--p);padding:10px 12px;border-radius:6px;font-family:"Menlo","Consolas",monospace;font-size:.85em;overflow-x:auto;margin:8px 0 0}
+@media (max-width: 640px){
+  body{padding:10px 10px 36px}
+  header.hero h1{font-size:1.2em}
+  .proj-nav{flex-direction:column;align-items:stretch}
+  .nav-btn{text-align:center}
+  .grid{grid-template-columns:1fr}
+  .card{height:200px}
+}
+</style>
+</head>
+<body>
+<div class="breadcrumb">
+  <a href="../../智慧职教课程门户_原型.html">智慧职教课程总门户</a> &gt;
+  <a href="index.html">下册交互式学习资料目录</a> &gt;
+  <span>项目二 工程化开发规范与项目模板</span>
+</div>
+<nav class="proj-nav" aria-label="项目导航">
+  <a class="nav-btn" href="项目01_项目一承接上册yddatacore数.html">← 上一项目：项目一 承接上册 yd_data</a>
+  <a class="nav-btn nav-home" href="index.html">返回下册目录</a>
+  <a class="nav-btn nav-portal" href="../../智慧职教课程门户_原型.html">课程总门户</a>
+  <a class="nav-btn" href="项目03_项目三数据清洗与可信数据.html">下一项目：项目三 数据清洗与可信数据 →</a>
+</nav>
+<header class="hero">
+  <h1>项目二 工程化开发规范与项目模板</h1>
+  <p class="meta">套书：下册《Python 项目实战（工业数据分析与应用）》｜周次：W02｜工程化仓库：<code>p12_proj_template</code>｜载体：重庆雅迪科技有限公司（教学改编场景）</p>
+</header>
+<!-- GC-MEDIA-START -->
+<div class="gc-media-grid">
+  <div class="gc-card">
+    <h3><span>本项目精讲微课（1080P 神经语音+字幕）</span><span class="gc-badge">离线即播</span></h3>
+    <video class="gc-video" controls preload="metadata" src="../04-微课视频/W02_知识卡片_工程化开发规范.mp4">您的浏览器不支持 HTML5 视频播放。</video>
+    <p class="gc-fig-cap"><span>微课文件：<code>W02_知识卡片_工程化开发规范.mp4</code></span><span>1080P · 广播级配音</span></p>
+  </div>
+  <div class="gc-card">
+    <h3><span>项目 02 核心原理与架构图（300 DPI 超清）</span><span class="gc-badge">点击全屏放大</span></h3>
+    <div class="gc-fig-wrap" onclick="gcZoom('../02-生成源与素材/figures/fig_l_02_1_proj_tree.png')">
+      <img src="../02-生成源与素材/figures/fig_l_02_1_proj_tree.png" alt="项目 02 核心原理与架构图（300 DPI 超清）" loading="lazy">
+    </div>
+    <p class="gc-fig-cap"><span>高清原图：<code>fig_l_02_1_proj_tree.png</code></span><span>3450px · 300 DPI</span></p>
+  </div>
+</div>
+<!-- GC-MEDIA-END -->
+
+
+<section class="panel">
+  <h2>① 知识卡翻面自检（共 6 张 · 点击翻转）</h2>
+  <div class="grid">
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B01</div>
+    <p class="card-title">标准目录结构</p>
+    <p class="card-body">工程目录如同车间分区：<code>src/</code> 放业务源码、<code>tests/</code> 放自动化测试、<code>config/</code> 放外部配置、<code>docs/</code> 放数据字典与文档、<code>data/</code> 放样例数据。</p>
+    <p class="scene">场景：新建工业数据分析项目时直接复用标准骨架，评审人员看目录结构即可定位全部模块。</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：把源码、测试、CSV 原始数据与临时输出全部堆在根目录——难以打包部署且易误提交大文件。</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B02</div>
+    <p class="card-title">conda 环境沙箱</p>
+    <p class="card-body"><code>conda</code> 虚拟环境相当于为每个项目配独立工具箱，使项目 A 依赖的 pandas 1.x 与项目 B 依赖的 pandas 2.x 互不冲突。</p>
+    <p class="scene">场景：多人协作或跨学期复现实验时，通过锁定 <code>requirements.txt</code> 消除“在我电脑上能跑”的环境隐患。</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：忘记激活虚拟环境直接执行 <code>pip install</code>，把依赖全装进系统 <code>base</code> 环境——动手前务必先看终端前缀 <code>(环境名)</code>。</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B03</div>
+    <p class="card-title">Git 五步工作流</p>
+    <p class="card-body">Git 协作五步闭环：<code>clone</code> 拉取仓库 → <code>checkout -b</code> 切特性分支 → <code>add</code> 暂存变更 → <code>commit</code> 小步提交 → <code>merge</code> 评审合入主干。</p>
+    <p class="scene">场景：保留完整可回溯的开发档案，任何一次误改都能秒级回滚到上一个测试全绿节点。</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：写完一整周代码后一次性 <code>git add .</code> 大杂烩提交——出故障时无法定位是哪一步改动引入的缺陷。</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B04</div>
+    <p class="card-title">规范 commit 前缀</p>
+    <p class="card-body">遵循 Conventional Commits 约定，提交信息以分类前缀开头：<code>feat:</code> 新功能、<code>fix:</code> 缺陷修复、<code>docs:</code> 文档更新、<code>test:</code> 补充测试。</p>
+    <p class="scene">场景：团队审查与自动生成版本变更日志（CHANGELOG）时，一目了然地统计每个提交的工程贡献。</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：提交信息写成“改了一点东西”或“update”——如同车间日志只写“今天干了活”，事后无法追溯。</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B05</div>
+    <p class="card-title">black 与 pylint 自动化质检</p>
+    <p class="card-body"><code>black</code> 是确定性代码自动格式化工具；<code>pylint</code> 是静态代码质量评分器，先过机器门禁再进入人工代码评审。</p>
+    <p class="scene">场景：团队约定 <code>pylint</code> 评分 ≥ 8.5 分且通过 <code>black --check</code> 才允许合并至 <code>main</code> 分支。</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：在代码评审会上人工争论单引号还是双引号——格式问题全部交给 <code>black</code> 自动统一，人工评审只聚焦业务逻辑。</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')" tabindex="0" role="button" aria-label="点击翻转知识卡">
+  <div class="face front">
+    <div class="tag">B06</div>
+    <p class="card-title">pytest 自动发现机制</p>
+    <p class="card-body"><code>pytest</code> 会自动递归扫描以 <code>test_</code> 开头的文件与函数并执行断言，是测试驱动开发（TDD）的核心引擎。</p>
+    <p class="scene">场景：每次修改清洗或计算模块后一键回归全部单元测试，确保修复旧问题不会引入新回归缺陷。</p>
+    <p class="hint">点击翻面看误区自检 →</p>
+  </div>
+  <div class="face back">
+    <div class="tag tag-warn">误区自检 / 排障要点</div>
+    <p class="card-body">误区：将测试文件命名为 <code>check_clean.py</code>（未以 <code>test_</code> 开头）——<code>pytest</code> 根本不会收集执行，跑出 <code>0 collected</code> 误以为通过。</p>
+    <p class="hint">← 点击返回正面</p>
+  </div>
+</div></div>
+</section>
+<section class="panel">
+  <h2>② 任务实施核对清单（勾选自动保存进度）</h2>
+  <ol class="steps" id="steps"><li><label><input type="checkbox" onchange="prog()"> <span><strong>步骤 1（搭建标准工程目录骨架与忽略规则）</strong>：在 <code>p12_proj_template</code> 目录下确认标准工程结构（<code>src/</code>、<code>tests/</code>、<code>config/</code>、<code>docs/</code>、<code>pyproject.toml</code>、<code>requirements.txt</code>、<code>.gitignore</code> 与 <code>.pre-commit-config.yaml</code>）：</span></label></li>
+<li><label><input type="checkbox" onchange="prog()"> <span><strong>步骤 2（初始化 conda 沙箱、创建 <code>dev</code> 分支并编写首次规范提交）</strong>：</span></label></li>
+<li><label><input type="checkbox" onchange="prog()"> <span><strong>步骤 3（编写工程自检脚本与 <code>pytest</code> 单元测试）</strong>：创建最小工程模板健康检查模块，验证目录完备性、依赖可读性与配置加载：</span></label></li>
+<li><label><input type="checkbox" onchange="prog()"> <span><strong>步骤 4（运行质量门禁与全量验收测试）</strong>：</span></label></li></ol>
+  <p class="prog" id="prog">实施进度：0 / 4</p>
+</section>
+<section class="panel">
+  <h2>③ 项目自测（先独立作答，再展开要点并自评）</h2>
+  
+<div class="quiz">
+  <p class="q-title"><strong>Q1.</strong> 一套规范的 Python 工程化项目模板至少应包含哪些目录与文件？</p>
+  <button type="button" class="btn-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示参考要点</button>
+  <p class="ans" style="display:none"><code>src/</code> 源码包、<code>tests/</code> 自动化测试、<code>config/</code> 外部配置、<code>docs/</code> 文档与数据字典、<code>requirements.txt</code>（或 <code>pyproject.toml</code>）、<code>.gitignore</code> 与 <code>README.md</code>；进阶包含 <code>.pre-commit-config.yaml</code> 与 CI 流水线配置。</p>
+  <div class="selfgrade" data-q="g0">自评：
+    <label><input type="radio" name="g0" value="A" onchange="grade(this,'A')"> 完全掌握</label>
+    <label><input type="radio" name="g0" value="B" onchange="grade(this,'B')"> 基本掌握</label>
+    <label><input type="radio" name="g0" value="C" onchange="grade(this,'C')"> 需复习</label>
+  </div>
+</div>
+
+<div class="quiz">
+  <p class="q-title"><strong>Q2.</strong> <code>pre-commit</code> 搭配 <code>black</code> 与 <code>pylint</code> 解决什么团队痛点？</p>
+  <button type="button" class="btn-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示参考要点</button>
+  <p class="ans" style="display:none">在代码提交前自动完成格式统一（<code>black</code>）与静态质量检查（<code>pylint</code>），将“代码风格之争”从人工评审中彻底剥离，让评审聚焦架构与业务逻辑。</p>
+  <div class="selfgrade" data-q="g1">自评：
+    <label><input type="radio" name="g1" value="A" onchange="grade(this,'A')"> 完全掌握</label>
+    <label><input type="radio" name="g1" value="B" onchange="grade(this,'B')"> 基本掌握</label>
+    <label><input type="radio" name="g1" value="C" onchange="grade(this,'C')"> 需复习</label>
+  </div>
+</div>
+
+<div class="quiz">
+  <p class="q-title"><strong>Q3.</strong> <code>requirements.txt</code> 中“钉下限（<code>&gt;=</code>）”与“钉死版本（<code>==</code>）”各适用于什么场景？</p>
+  <button type="button" class="btn-ans" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示参考要点</button>
+  <p class="ans" style="display:none">通用类库开发适合用 <code>&gt;=</code> 保持生态兼容；工业应用交付与教学实训环境适合用 <code>==</code> 精确锁定版本，确保任意机器都能复现完全一致的运行结果。</p>
+  <div class="selfgrade" data-q="g2">自评：
+    <label><input type="radio" name="g2" value="A" onchange="grade(this,'A')"> 完全掌握</label>
+    <label><input type="radio" name="g2" value="B" onchange="grade(this,'B')"> 基本掌握</label>
+    <label><input type="radio" name="g2" value="C" onchange="grade(this,'C')"> 需复习</label>
+  </div>
+</div>
+</section>
+<section class="panel">
+  <h2>④ 拓展提升（A 层进阶选做）</h2>
+  <p>为项目模板编写一个 <code>Makefile</code>（或跨平台 <code>scripts/dev_cli.py</code>），封装 <code>setup</code>（安装依赖）、<code>lint</code>（运行 <code>black --check</code> 与 <code>pylint</code>）、<code>test</code>（运行 <code>pytest</code>）与 <code>run</code>（执行入口脚本）四条一键命令，体会“交付物开箱即跑”的工程交付标准。</p>
+</section>
+<section class="panel">
+  <h2>⑤ 六步法工作页（填写内容自动保存至本机）</h2>
+  <div class="wp-wrap"><table class="wp"><tbody><tr><td class="wp-name">① 信息单</td><td class="wp-q">本项目要解决什么工业现场问题？用到哪些核心知识？</td><td><textarea data-wp="p02-0" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p02-0',this)"></textarea></td></tr><tr><td class="wp-name">② 计划单</td><td class="wp-q">打算分几步实现？输入数据与验收指标是什么？</td><td><textarea data-wp="p02-1" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p02-1',this)"></textarea></td></tr><tr><td class="wp-name">③ 决策单</td><td class="wp-q">方案边界条件是否覆盖？风险如何兜底？</td><td><textarea data-wp="p02-2" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p02-2',this)"></textarea></td></tr><tr><td class="wp-name">④ 实施单</td><td class="wp-q">关键实现结果与实测证据（运行输出 / pytest 结果）？</td><td><textarea data-wp="p02-3" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p02-3',this)"></textarea></td></tr><tr><td class="wp-name">⑤ 检查单</td><td class="wp-q">对照避坑锦囊逐项自检结果？</td><td><textarea data-wp="p02-4" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p02-4',this)"></textarea></td></tr><tr><td class="wp-name">⑥ 评价单</td><td class="wp-q">自评档位（D/C/B/A）与理由；互评/教师建议。</td><td><textarea data-wp="p02-5" placeholder="随堂填写，自动保存在本机浏览器…" oninput="saveWP('p02-5',this)"></textarea></td></tr></tbody></table></div>
+</section>
+<p class="note">使用说明：本页为 v3 交互式学习资料 2.0，所有进度、自评与工作页记录均按 <code>上/下册独立命名空间</code> 保存在本机浏览器，零外部 CDN 依赖，可离线使用。对应工程化项目仓库：<code>p12_proj_template</code>。</p>
+<nav class="proj-nav" aria-label="项目导航">
+  <a class="nav-btn" href="项目01_项目一承接上册yddatacore数.html">← 上一项目：项目一 承接上册 yd_data</a>
+  <a class="nav-btn nav-home" href="index.html">返回下册目录</a>
+  <a class="nav-btn nav-portal" href="../../智慧职教课程门户_原型.html">课程总门户</a>
+  <a class="nav-btn" href="项目03_项目三数据清洗与可信数据.html">下一项目：项目三 数据清洗与可信数据 →</a>
+</nav>
+<script>
+const __V__ = "xia";
+const __P__ = "p02";
+function prog(){
+  var b=document.querySelectorAll('#steps input[type="checkbox"]');
+  var n=0;
+  b.forEach(function(x){if(x.checked)n++;});
+  document.getElementById('prog').textContent='实施进度：'+n+' / '+b.length+(b.length>0&&n===b.length?'（已完成 ✓）':'');
+  localStorage.setItem(__V__+'-'+__P__+'-steps',JSON.stringify(Array.from(b).map(function(x){return x.checked;})));
+}
+function grade(el,g){
+  el.closest('.selfgrade').querySelectorAll('label').forEach(function(l){l.style.background='';});
+  el.parentElement.style.background='#D5E8D4';
+  localStorage.setItem(__V__+'-'+__P__+'-'+el.name,g);
+}
+function saveWP(k,ta){
+  localStorage.setItem(__V__+'-wp-'+k,ta.value);
+}
+(function restoreAll(){
+  var s=localStorage.getItem(__V__+'-'+__P__+'-steps');
+  if(s){
+    try{
+      var a=JSON.parse(s);
+      var b=document.querySelectorAll('#steps input[type="checkbox"]');
+      a.forEach(function(v,i){if(b[i])b[i].checked=!!v;});
+    }catch(e){}
+  }
+  prog();
+  document.querySelectorAll('.selfgrade input[type="radio"]').forEach(function(el){
+    var saved=localStorage.getItem(__V__+'-'+__P__+'-'+el.name);
+    if(saved && saved===el.value){
+      el.checked=true;
+      el.parentElement.style.background='#D5E8D4';
+    }
+  });
+  document.querySelectorAll('textarea[data-wp]').forEach(function(ta){
+    var k=ta.getAttribute('data-wp');
+    var v=localStorage.getItem(__V__+'-wp-'+k);
+    if(v!==null)ta.value=v;
+  });
+})();
+</script>
+
+<style id="gold-course-media-css">
+.gc-media-grid{display:grid;grid-template-columns:1.12fr 1fr;gap:14px;margin:0 0 18px}
+.gc-card{background:#fff;border:1px solid #CBD5E1;border-radius:12px;padding:14px 16px;box-shadow:0 4px 14px rgba(15,23,42,.05)}
+.gc-card h3{margin:0 0 10px;font-size:1.0em;color:#1B4F72;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:2px solid #EBF1F7;padding-bottom:6px}
+.gc-badge{font-size:.76em;background:#E0F2FE;color:#0369A1;padding:2px 8px;border-radius:999px;font-weight:700}
+.gc-video{width:100%;border-radius:8px;background:#0B1324;aspect-ratio:16/9;display:block;border:1px solid #1E293B}
+.gc-fig-wrap{position:relative;cursor:zoom-in;border-radius:8px;overflow:hidden;border:1px solid #DCE4EE;background:#F8FAFC}
+.gc-fig-wrap img{width:100%;height:auto;display:block;transition:transform .25s}
+.gc-fig-wrap:hover img{transform:scale(1.015)}
+.gc-fig-cap{font-size:.82em;color:#475569;margin:6px 0 0;display:flex;justify-content:space-between;align-items:center}
+.gc-lb{display:none;position:fixed;inset:0;background:rgba(9,15,28,.9);z-index:9999;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.gc-lb.open{display:flex}
+.gc-lb img{max-width:96vw;max-height:92vh;border-radius:10px;box-shadow:0 16px 48px rgba(0,0,0,.5);background:#fff}
+@media (max-width:760px){.gc-media-grid{grid-template-columns:1fr}}
+</style>
+<div id="gc-lb" class="gc-lb" onclick="this.classList.remove('open')"><img id="gc-lb-img" src="" alt="超清原图预览"></div>
+<script id="gc-lb-js">
+function gcZoom(src){var lb=document.getElementById('gc-lb'),im=document.getElementById('gc-lb-img');if(lb&&im){im.src=src;lb.classList.add('open');}}
+</script>
+
+</body>
+</html>

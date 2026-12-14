@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+output/*.log
+# 墙钟实测训练耗时（fit_ms）落此目录，不进 output/，不入库
+runtime/
+.DS_Store

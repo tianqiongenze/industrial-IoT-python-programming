@@ -1,0 +1,6 @@
+# 数据仓库 ORM（P5）—— 依赖清单
+# 用法：pip install -r requirements.txt
+# 离线/国内镜像：pip install -i https://pypi.tuna.tsinghua.edu.cn/simple -r requirements.txt
+SQLAlchemy>=2.0
+PyYAML>=6.0
+pytest>=7.0

@@ -1,0 +1,9 @@
+{
+ "v1": {
+  "file": "rf_defect.joblib",
+  "f1": 1.0,
+  "sha16": "d8935e3173c107b1",
+  "trained_at": "2026-12-09T12:47:05",
+  "features": "win8:mean,peak,rms"
+ }
+}
